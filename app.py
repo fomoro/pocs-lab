@@ -377,7 +377,7 @@ def enviar_peticion_api_whatsapp(data):
     connection = http.client.HTTPSConnection("graph.facebook.com")
 
     try:
-        connection.request("POST","/v22.0/667502843118213/messages", data, headers)
+        connection.request("POST","/v25.0/1202642632933490/messages", data, headers)
         response = connection.getresponse()
         #print(response.status, response.reason)
 
