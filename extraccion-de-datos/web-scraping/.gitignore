@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.env
+.env.*
+sesion.json
+urls.json
+sitios/
+ofertas_scraped/
+/extractor_general/output/
+/por_clasificar/
+*.csv
