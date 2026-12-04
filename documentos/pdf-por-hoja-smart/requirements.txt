@@ -1,0 +1,4 @@
+# Procesamiento PDF e imagen para libros Smart (usa Windows OCR nativo)
+pypdf>=7.2.0
+pillow>=13.0.0
+reportlab>=5.1.3

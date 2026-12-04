@@ -1,4 +1,6 @@
 import argparse
+import base64
+import hashlib
 import json
 import re
 import sys
@@ -8,11 +10,37 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter
-from urllib.parse import urldefrag, urlparse
+from urllib.parse import unquote_to_bytes, urldefrag, urlparse
 from typing import Dict, List, Set, Any
 from playwright.sync_api import Error as PlaywrightError, TimeoutError as PlaywrightTimeoutError, sync_playwright
 
 CONTROLS = "a[href], button[aria-controls], [role=tab][aria-controls], details > summary:first-of-type"
+IMAGE_EXTENSIONS = {
+    "image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp",
+    "image/gif": ".gif", "image/svg+xml": ".svg", "image/avif": ".avif",
+    "image/bmp": ".bmp", "image/x-icon": ".ico", "image/vnd.microsoft.icon": ".ico",
+}
+IMAGE_STATE = r"""element => {
+    const images = new Set();
+    for (const node of [element, ...element.querySelectorAll("*")]) {
+        if (!node.checkVisibility({visibilityProperty: true, opacityProperty: true})) continue;
+        if (node instanceof HTMLImageElement) {
+            const source = node.currentSrc || node.src;
+            if (source) images.add(source);
+        }
+        for (const match of getComputedStyle(node).backgroundImage.matchAll(/url\(["']?(.*?)["']?\)/g)) {
+            images.add(new URL(match[1], node.baseURI).href);
+        }
+    }
+    return [...images];
+}"""
+
+PREPARE_IMAGES = """async element => {
+    for (const image of element.querySelectorAll('img[loading="lazy"]')) {
+        if (image.checkVisibility({visibilityProperty: true})) image.loading = "eager";
+    }
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+}"""
 SECTION_STATE = """element => {
     const visible = node => node.checkVisibility({visibilityProperty: true});
     if (!visible(element) || (element.matches("details") && !element.open)) return null;
@@ -25,8 +53,60 @@ SECTION_STATE = """element => {
             tipo: node.type,
             obligatorio: node.required || node.getAttribute("aria-required") === "true"
         }));
-    return text || fields.length ? {text, fields} : null;
+    const images = (""" + IMAGE_STATE + """)(element);
+    return text || fields.length || images.length ? {text, fields, images} : null;
 }"""
+
+
+def download_images(context, sources, referer, site_folder, folder):
+    """Devuelve rutas relativas y errores de las imágenes visibles en un contenedor."""
+    files = []
+    errors = []
+    for source in dict.fromkeys(sources):
+        try:
+            if source.startswith("data:image/"):
+                header, encoded = source.split(",", 1)
+                content_type = header[5:].split(";", 1)[0].lower()
+                payload = unquote_to_bytes(encoded)
+                if header.lower().endswith(";base64"):
+                    payload = base64.b64decode(payload, validate=True)
+            elif urlparse(source).scheme in {"http", "https"}:
+                response = context.request.get(
+                    urldefrag(source).url, headers={"Referer": urldefrag(referer).url}, timeout=10000,
+                )
+                try:
+                    if not response.ok:
+                        raise ValueError(f"HTTP {response.status}")
+                    content_type = response.headers.get("content-type", "").split(";", 1)[0].strip().lower()
+                    payload = response.body()
+                finally:
+                    response.dispose()
+            else:
+                raise ValueError("Origen de imagen no compatible")
+            extension = IMAGE_EXTENSIONS.get(content_type)
+            if not extension or not payload:
+                raise ValueError(f"Respuesta vacía o formato no compatible: {content_type}")
+            digest = hashlib.sha256(payload).hexdigest()[:16]
+            relative = folder / f"{digest}{extension}"
+            destination = site_folder / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            if not destination.exists():
+                with TemporaryDirectory(dir=destination.parent) as directory:
+                    pending = Path(directory) / destination.name
+                    pending.write_bytes(payload)
+                    pending.replace(destination)
+            if relative.as_posix() not in files:
+                files.append(relative.as_posix())
+        except (PlaywrightError, OSError, ValueError) as error:
+            label = "imagen embebida" if source.startswith("data:") else source
+            errors.append({"origen": label, "error": str(error).splitlines()[0]})
+    return {"archivos": files, "errores": errors}
+
+
+def append_image_links(lines, files):
+    if files:
+        lines.extend(["", "IMÁGENES:"])
+        lines.extend(f"• {file}" for file in files)
 
 class SiteManager:
     """Descubre rutas y exporta páginas y secciones interactivas."""
@@ -207,8 +287,14 @@ class SiteManager:
             if clean_p and clean_p not in paragraphs:
                 paragraphs.append(clean_p)
         sections = self.discover_sections(page)
+        body = page.locator("body")
+        body.evaluate(PREPARE_IMAGES)
+        images = download_images(
+            page.context, body.evaluate(IMAGE_STATE), page.url, site_folder, Path(slug),
+        )
 
         references = {}
+        section_images = {}
         started = perf_counter()
         failures = []
         captured = 0
@@ -220,7 +306,8 @@ class SiteManager:
                 continue
             if result:
                 captured += 1
-                labels, file = result
+                labels, file, assets = result
+                section_images[file] = assets
                 for label in labels:
                     references.setdefault(label, []).append(file)
 
@@ -263,6 +350,7 @@ class SiteManager:
             for label, files in pending.items():
                 lines.extend(f"• {label} → {file}" for file in files)
 
+        append_image_links(lines, images["archivos"])
         # 3. Escribir el archivo <slug>.txt
         txt_path = site_folder / f"{slug}.txt"
         with open(txt_path, "w", encoding="utf-8") as f:
@@ -274,7 +362,12 @@ class SiteManager:
             "segundos": round(perf_counter() - started, 2),
             "errores": failures,
         }
-        route_info["extraccion_completa"] = not failures
+        route_info["imagenes"] = images
+        route_info["imagenes_secciones"] = section_images
+        route_info["extraccion_completa"] = (
+            not failures and not images["errores"]
+            and not any(assets["errores"] for assets in section_images.values())
+        )
         return txt_path
 
     def discover_sections(self, page):
@@ -323,6 +416,8 @@ class SiteManager:
     def extract_section(self, context, url, site_folder, slug, section):
         """Exporta una sección cuando el control revela contenido."""
         page = context.new_page()
+        section_id = re.sub(r"[^a-z0-9_-]+", "-", section["id"].lower()).strip("-")
+        relative = Path(f"{slug}_secciones") / f"{section_id or 'seccion'}.txt"
         try:
             source_url = None
             # Restringe las solicitudes durante la lectura de una sección.
@@ -371,11 +466,13 @@ class SiteManager:
             }}""")
             if not state or state == before:
                 return None
+            target.evaluate(PREPARE_IMAGES)
+            images = download_images(
+                context, target.evaluate(IMAGE_STATE), page.url, site_folder, relative.with_suffix(""),
+            )
         finally:
             page.close()
 
-        section_id = re.sub(r"[^a-z0-9_-]+", "-", section["id"].lower()).strip("-")
-        relative = Path(f"{slug}_secciones") / f"{section_id or 'seccion'}.txt"
         path = site_folder / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         lines = [f"PÁGINA: {url}", f"CONTROL: {', '.join(section['labels'])}", "", state["text"]]
@@ -385,14 +482,15 @@ class SiteManager:
             for field in fields:
                 requirement = "obligatorio" if field["obligatorio"] else "opcional"
                 lines.append(f"• {field['etiqueta']} ({field['tipo']}, {requirement})")
+        append_image_links(lines, images["archivos"])
         path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-        return section["labels"], relative.as_posix()
+        return section["labels"], relative.as_posix(), images
 
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     base_dir = Path(__file__).parent
-    parser = argparse.ArgumentParser(description="Extrae texto visible de sitios web.")
+    parser = argparse.ArgumentParser(description="Extrae texto e imágenes visibles de sitios web.")
     parser.add_argument("--config", type=Path, default=base_dir / "urls.json")
     parser.add_argument("--salida", type=Path, default=base_dir / "output")
     parser.add_argument("--sitio", help="Procesa solo el sitio con este nombre.")
@@ -417,7 +515,9 @@ def main():
             if rutas_json_file.exists() and not args.actualizar:
                 with open(rutas_json_file, "r", encoding="utf-8") as f:
                     existing_data = json.load(f)
-                if existing_data.get("extraccion_completa") and existing_data.get("base_url") == site["url"].strip():
+                if (existing_data.get("extraccion_completa")
+                    and existing_data.get("base_url") == site["url"].strip()
+                    and all("imagenes" in route for route in existing_data["rutas"] if route["activa"])):
                     print(f"{site_name}: ya existe ({existing_data['total_rutas_activas']} rutas), se omite.")
                     continue
 
@@ -445,11 +545,18 @@ def main():
             detected = sum(item["detectadas"] for item in stats)
             captured = sum(item["capturadas"] for item in stats)
             seconds = sum(item["segundos"] for item in stats)
+            image_groups = [
+                group for route in active_routes if "imagenes" in route
+                for group in [route["imagenes"], *route["imagenes_secciones"].values()]
+            ]
+            image_count = sum(len(group["archivos"]) for group in image_groups)
+            image_errors = sum(len(group["errores"]) for group in image_groups)
             rutas_data["extraccion_completa"] = bool(active_routes) and incomplete == 0
             manager.write_manifest(rutas_json_file, rutas_data)
             all_sites_active &= rutas_data["extraccion_completa"]
             print(f"{site_name}: {len(active_routes)} rutas activas, {incomplete} incompletas. "
-                  f"Interacciones: {captured}/{detected} capturadas en {seconds:.2f} s. {rutas_json_file}")
+                  f"Interacciones: {captured}/{detected} capturadas en {seconds:.2f} s. "
+                  f"Imágenes: {image_count} guardadas, {image_errors} errores. {rutas_json_file}")
 
         browser.close()
     return 0 if all_sites_active else 1

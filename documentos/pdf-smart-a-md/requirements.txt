@@ -1,0 +1,4 @@
+# Digitalizacion de libros Smart a PDF por hoja + Markdown limpio
+pypdf>=7.2.0
+pillow>=13.0.0
+numpy>=2.0.0

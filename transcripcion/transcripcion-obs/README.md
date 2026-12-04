@@ -1,7 +1,7 @@
 # Transcripción OBS
 
-- Actualizado: el 2026-11-26 13:36
-- Rol de ejecución: Creación de estructura base y adaptador inicial con Whisper
+- Actualizado: el 2026-11-27 15:26
+- Rol de ejecución: Actualización de ejemplos en documentación
 - Autor: Jeff (asistenta IA del Sr. Wolfan)
 
 Proyecto para transcribir grabaciones locales de OBS (`.mkv`, `.mp4`, etc.) a texto plano en español sin subir archivos a la nube.
@@ -37,6 +37,12 @@ Para transcribir un video de OBS y guardar el `.txt` en la misma carpeta del vid
 python transcribir.py "C:\ruta\a\nombre_de_tu_video.mkv"
 ```
 
+Para transcribir desde `entrada/` con mayor precisión (`medium`) y guardar el `.txt` en `salida/`:
+
+```powershell
+python transcribir.py "entrada\2026-11-26 08-32-13.mp4" --modelo medium --salida salida
+```
+
 Opciones útiles:
 
 - `--modelo medium`: usa el modelo `medium` para mayor precisión en español (por defecto usa `small` porque este equipo corre PyTorch en CPU; también puedes usar `base`).
@@ -44,6 +50,7 @@ Opciones útiles:
 - `--formato txt`: formato de salida (`txt`, `srt`, `vtt`, `tsv`, `json`; por defecto `txt`).
 - `--salida salida`: guarda la transcripción en otra carpeta en lugar de junto al video.
 - `--motor whisper`: selecciona el motor registrado en `transcripcion_obs/motores/`.
+- `--progreso barra`: muestra una barra de avance con porcentaje y tiempo estimado (`barra` por defecto, `texto` imprime frases en vivo o `silencio` oculta el progreso).
 
 ## Cómo agregar otro motor en el futuro
 

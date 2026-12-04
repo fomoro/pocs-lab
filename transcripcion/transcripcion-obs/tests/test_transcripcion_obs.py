@@ -86,6 +86,7 @@ class PruebasTranscripcionObs(unittest.TestCase):
         self.assertEqual(args.idioma, "Spanish")
         self.assertEqual(args.formato, "txt")
         self.assertEqual(args.motor, "whisper")
+        self.assertEqual(args.progreso, "barra")
         self.assertIsNone(args.salida)
 
     def test_motor_whisper_usa_fp16_false_sin_cuda_y_escribe_salida(self) -> None:
@@ -127,7 +128,50 @@ class PruebasTranscripcionObs(unittest.TestCase):
             self.assertEqual(resultado.archivo_salida, carpeta / "demo.txt")
             self.assertEqual(transcribe_calls[0]["fp16"], False)
             self.assertEqual(transcribe_calls[0]["language"], "Spanish")
+            self.assertIs(transcribe_calls[0]["verbose"], False)
             self.assertEqual(len(writer_calls), 1)
+
+    def test_motor_whisper_soporta_modo_texto_y_rechaza_modo_invalido(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            carpeta = Path(tmp)
+            video = carpeta / "demo.mkv"
+            video.write_bytes(b"")
+
+            transcribe_calls: list[dict] = []
+
+            class ModeloSimulado:
+                def transcribe(self, audio: str, **kwargs: object) -> dict:
+                    transcribe_calls.append({"audio": audio, **kwargs})
+                    return {"text": "hola"}
+
+            def fake_writer(result: dict, audio_path: str) -> None:
+                (carpeta / "demo.txt").write_text(result["text"], encoding="utf-8")
+
+            fake_torch = SimpleNamespace(cuda=SimpleNamespace(is_available=lambda: False))
+            fake_whisper = SimpleNamespace(load_model=lambda nombre: ModeloSimulado())
+            fake_whisper_utils = SimpleNamespace(get_writer=lambda fmt, out: fake_writer)
+
+            with patch.dict(
+                sys.modules,
+                {
+                    "torch": fake_torch,
+                    "whisper": fake_whisper,
+                    "whisper.utils": fake_whisper_utils,
+                },
+            ):
+                MotorWhisperLocal().transcribir(
+                    video,
+                    carpeta,
+                    OpcionesTranscripcion(progreso="texto"),
+                )
+                with self.assertRaises(ValueError):
+                    MotorWhisperLocal().transcribir(
+                        video,
+                        carpeta,
+                        OpcionesTranscripcion(progreso="invalido"),
+                    )
+
+            self.assertIs(transcribe_calls[0]["verbose"], True)
 
 
 if __name__ == "__main__":

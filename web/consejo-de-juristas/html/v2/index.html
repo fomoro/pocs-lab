@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consejo de Juristas S.A.S. — Orientación jurídica virtual gratuita y representación legal en toda Colombia, sin crear cuenta.">
+  <title>Consejo de Juristas | Ayuda Jurídica Virtual</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --cj-navy: #14283d;
+      --cj-navy-deep: #0c1a2a;
+      --cj-gold: #c5a059;
+      --cj-gold-hover: #ae8942;
+      --cj-gold-soft: #f7f1e3;
+      --cj-slate: #4a5968;
+      --cj-bg: #f5f5f7;
+      --cj-border: rgba(20, 40, 61, 0.08);
+      --bs-font-sans-serif: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --bs-body-bg: var(--cj-bg);
+      --bs-body-color: var(--cj-navy-deep);
+      --bs-primary: var(--cj-navy);
+      --bs-primary-rgb: 20, 40, 61;
+    }
+
+    body {
+      padding-bottom: 5rem;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--cj-gold);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      --bs-btn-bg: var(--cj-navy);
+      --bs-btn-border-color: var(--cj-navy);
+      --bs-btn-hover-bg: var(--cj-navy-deep);
+      --bs-btn-hover-border-color: var(--cj-navy-deep);
+      --bs-btn-active-bg: var(--cj-navy-deep);
+      --bs-btn-active-border-color: var(--cj-navy-deep);
+    }
+
+    .cj-btn-gold {
+      --bs-btn-bg: var(--cj-gold);
+      --bs-btn-border-color: var(--cj-gold);
+      --bs-btn-color: var(--cj-navy-deep);
+      --bs-btn-hover-bg: var(--cj-gold-hover);
+      --bs-btn-hover-border-color: var(--cj-gold-hover);
+      --bs-btn-hover-color: #ffffff;
+      --bs-btn-active-bg: var(--cj-gold-hover);
+      --bs-btn-active-border-color: var(--cj-gold-hover);
+      --bs-btn-active-color: #ffffff;
+      font-weight: 600;
+    }
+
+    .cj-glass {
+      background-color: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-color: var(--cj-border);
+    }
+
+    .cj-brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background-color: var(--cj-navy);
+      flex-shrink: 0;
+    }
+
+    .cj-hero {
+      background: linear-gradient(155deg, var(--cj-navy-deep) 0%, var(--cj-navy) 65%, #1c3754 100%);
+    }
+
+    .cj-pill-hero {
+      background-color: rgba(197, 160, 89, 0.16);
+      color: #edd8ad;
+      border: 1px solid rgba(197, 160, 89, 0.38);
+    }
+
+    .cj-pill-gold {
+      background-color: var(--cj-gold-soft);
+      color: #6e521f;
+      border: 1px solid rgba(197, 160, 89, 0.35);
+    }
+
+    .cj-surface {
+      background-color: #ffffff;
+      border: 1px solid var(--cj-border);
+      box-shadow: 0 4px 18px rgba(12, 26, 42, 0.04);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .cj-area-btn:hover,
+    .cj-area-btn:focus-visible {
+      transform: translateY(-2px);
+      border-color: rgba(197, 160, 89, 0.65);
+      box-shadow: 0 10px 24px rgba(12, 26, 42, 0.08);
+    }
+
+    .cj-icon-chip {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: #eef2f6;
+      color: var(--cj-navy);
+      flex-shrink: 0;
+    }
+
+    .cj-text-slate {
+      color: var(--cj-slate);
+    }
+
+    /* Carrusel táctil horizontal en móvil */
+    .cj-swipe-row {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .cj-swipe-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cj-swipe-item {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+    }
+
+    @media (min-width: 768px) {
+      .cj-swipe-row {
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
+
+      .cj-swipe-item {
+        flex: 0 0 auto;
+      }
+    }
+
+    /* Modales como Bottom Sheet ergonómico en móvil */
+    @media (max-width: 575.98px) {
+      .cj-sheet .modal-dialog {
+        margin: 0;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .cj-sheet .modal-content {
+        border-radius: 1.5rem 1.5rem 0 0;
+        border-bottom: 0;
+        max-height: 90dvh;
+      }
+
+      .cj-sheet .modal-body {
+        overflow-y: auto;
+      }
+    }
+
+    .cj-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: rgba(20, 40, 61, 0.18);
+    }
+  </style>
+</head>
+<body>
+  <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-sm btn-primary z-3" href="#inicio">
+    Ir al contenido
+  </a>
+
+  <!-- Cabecera limpia: solo marca + acciones directas en escritorio -->
+  <header class="sticky-top cj-glass border-bottom">
+    <div class="container py-2 d-flex align-items-center justify-content-between">
+      <a class="d-flex align-items-center gap-2 text-decoration-none" href="#inicio" aria-label="Consejo de Juristas">
+        <span class="cj-brand-mark d-inline-flex align-items-center justify-content-center" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3V20M8 20H16M5 7H19" stroke="#C5A059" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 7L2.5 13C2.5 14.38 3.62 15.5 5 15.5C6.38 15.5 7.5 14.38 7.5 13L5 7Z" stroke="#C5A059" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M19 7L16.5 13C16.5 14.38 17.62 15.5 19 15.5C20.38 15.5 21.5 14.38 21.5 13L19 7Z" stroke="#C5A059" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="lh-1">
+          <span class="d-block fw-bold text-uppercase text-dark small">Consejo de Juristas</span>
+          <span class="d-block cj-text-slate small mt-1">Abogados y Asesoría Jurídica</span>
+        </span>
+      </a>
+
+      <div class="d-none d-md-flex align-items-center gap-2">
+        <button type="button" class="btn btn-link btn-sm text-decoration-none text-secondary fw-medium" data-bs-toggle="modal" data-bs-target="#modalReglas">
+          Reglas de gratuidad
+        </button>
+        <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-medium" data-open-cotizar>
+          Cotizar caso
+        </button>
+        <button type="button" class="btn cj-btn-gold btn-sm rounded-pill px-3" data-open-orientacion>
+          Orientación gratis
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio" class="py-3 py-md-4">
+    <div class="container d-grid gap-4">
+
+      <!-- 1. HERO: Claridad en 3 segundos + acción sin scroll -->
+      <section class="cj-hero text-white rounded-4 p-4 p-md-5 shadow-sm" aria-labelledby="hero-titulo">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <span class="d-inline-flex align-items-center gap-1 rounded-pill px-3 py-1 small fw-medium cj-pill-hero mb-3">
+              <i class="bi bi-globe-americas" aria-hidden="true"></i>
+              100% Virtual en Colombia · Sin crear cuenta
+            </span>
+
+            <h1 id="hero-titulo" class="display-6 fw-bold mb-2">
+              ¿Necesitas ayuda de un abogado hoy mismo?
+            </h1>
+
+            <p class="text-white-50 fs-6 mb-4">
+              Recibe una primera orientación virtual gratuita o cotiza la representación de tu caso desde cualquier ciudad.
+            </p>
+
+            <div class="d-grid d-sm-flex gap-2 mb-3">
+              <button type="button" class="btn cj-btn-gold btn-lg rounded-pill px-4" data-open-orientacion>
+                <i class="bi bi-chat-dots me-2" aria-hidden="true"></i>Pedir orientación gratis
+              </button>
+              <button type="button" class="btn btn-outline-light btn-lg rounded-pill px-4" data-open-cotizar>
+                Cotizar mi caso
+              </button>
+            </div>
+
+            <button type="button" class="btn btn-link btn-sm text-white-50 text-decoration-none p-0" data-bs-toggle="modal" data-bs-target="#modalReglas">
+              <i class="bi bi-info-circle me-1" aria-hidden="true"></i>Ver las 4 reglas de la orientación gratuita
+            </button>
+          </div>
+
+          <!-- Sello visual sobrio en escritorio -->
+          <div class="col-lg-4 d-none d-lg-block">
+            <div class="bg-white bg-opacity-10 rounded-4 p-4 border border-light border-opacity-10">
+              <div class="d-grid gap-3 small">
+                <div class="d-flex align-items-center gap-3">
+                  <i class="bi bi-check2-circle fs-5 text-warning" aria-hidden="true"></i>
+                  <span><strong>1ª orientación sin costo</strong> para ubicar tu caso</span>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                  <i class="bi bi-laptop fs-5 text-warning" aria-hidden="true"></i>
+                  <span><strong>Cero filas ni traslados</strong> en todo el país</span>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                  <i class="bi bi-shield-check fs-5 text-warning" aria-hidden="true"></i>
+                  <span><strong>Firma privada</strong> con abogados verificables</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ÁREAS TÁCTILES (Grilla 2x3 móvil, sin buscador ni párrafos largos) -->
+      <section aria-labelledby="areas-titulo">
+        <div class="d-flex align-items-baseline justify-content-between mb-2 px-1">
+          <h2 id="areas-titulo" class="h5 fw-bold mb-0">¿Sobre qué es tu caso?</h2>
+          <span class="small cj-text-slate">Toca un tema</span>
+        </div>
+
+        <div id="gridAreas" class="row g-2 g-md-3"></div>
+      </section>
+
+      <!-- 3. RESPALDO Y EXPERIENCIAS DE 1 LÍNEA (Opcional y escaneable) -->
+      <section aria-labelledby="confianza-titulo">
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <span class="badge rounded-pill cj-pill-gold px-3 py-2 fw-medium">
+            <i class="bi bi-patch-check me-1" aria-hidden="true"></i>Abogados con registro SIRNA
+          </span>
+          <span class="badge rounded-pill bg-white text-dark border px-3 py-2 fw-medium">
+            <i class="bi bi-lock me-1" aria-hidden="true"></i>Reserva profesional
+          </span>
+          <span class="badge rounded-pill bg-white text-dark border px-3 py-2 fw-medium">
+            <i class="bi bi-building me-1" aria-hidden="true"></i>Firma privada S.A.S.
+          </span>
+        </div>
+
+        <div class="d-flex align-items-baseline justify-content-between mb-2 px-1">
+          <h2 id="confianza-titulo" class="h6 fw-bold mb-0">Personas que ya recibieron guía</h2>
+          <span class="small cj-text-slate d-md-none">Desliza <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+        </div>
+
+        <div class="cj-swipe-row row g-2 g-md-3">
+          <div class="cj-swipe-item col-md-4">
+            <div class="cj-surface rounded-4 p-3 h-100 d-flex flex-column justify-content-between">
+              <p class="small mb-2">“Me aclararon mi liquidación laboral el mismo día y sin salir de casa.”</p>
+              <span class="small cj-text-slate fw-medium">Carolina M. · Bucaramanga</span>
+            </div>
+          </div>
+          <div class="cj-swipe-item col-md-4">
+            <div class="cj-surface rounded-4 p-3 h-100 d-flex flex-column justify-content-between">
+              <p class="small mb-2">“Iniciamos el acuerdo de custodia desde Pereira de forma 100% virtual.”</p>
+              <span class="small cj-text-slate fw-medium">Andrés R. · Pereira</span>
+            </div>
+          </div>
+          <div class="cj-swipe-item col-md-4">
+            <div class="cj-surface rounded-4 p-3 h-100 d-flex flex-column justify-content-between">
+              <p class="small mb-2">“Revisaron nuestro contrato comercial con total claridad en los honorarios.”</p>
+              <span class="small cj-text-slate fw-medium">Diana P. · Bogotá</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Pie compacto con aclaración discreta del POC -->
+  <footer class="container py-4 border-top mt-2">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2 small cj-text-slate">
+      <div>
+        <strong class="text-dark">Consejo de Juristas S.A.S.</strong> · Firma privada de servicios jurídicos · Colombia
+      </div>
+      <div class="d-flex flex-wrap gap-3">
+        <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none cj-text-slate" data-bs-toggle="modal" data-bs-target="#modalReglas">Reglas y privacidad</button>
+        <span>POC demostrativo (datos y casos ilustrativos)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barra fija inferior en móvil (Ergonomía a una mano) -->
+  <nav class="fixed-bottom cj-glass border-top d-md-none py-2 px-3" aria-label="Acciones principales">
+    <div class="d-flex align-items-center gap-2">
+      <button type="button" class="btn cj-btn-gold rounded-pill py-2 px-3 flex-grow-1 fw-semibold" data-open-orientacion>
+        <i class="bi bi-chat-dots me-1" aria-hidden="true"></i>Orientación gratis
+      </button>
+      <button type="button" class="btn btn-primary rounded-pill py-2 px-3" data-open-cotizar>
+        Cotizar
+      </button>
+      <button type="button" class="btn btn-light border rounded-circle p-2 lh-1" data-bs-toggle="modal" data-bs-target="#modalReglas" aria-label="Ver reglas de orientación">
+        <i class="bi bi-info-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- SHEET 1: ORIENTACIÓN GRATUITA ULTRA-RÁPIDA (Mínima fricción) -->
+  <div class="modal fade cj-sheet" id="modalOrientacion" tabindex="-1" aria-labelledby="tituloModalOrientacion" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="d-sm-none pt-2 d-flex justify-content-center"><span class="cj-handle"></span></div>
+        <div class="modal-header border-0 pb-1">
+          <div>
+            <span class="badge rounded-pill cj-pill-gold mb-1">Sin costo · 1 vez por persona</span>
+            <h2 class="modal-title h5 fw-bold" id="tituloModalOrientacion">Orientación virtual gratuita</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+
+        <div class="modal-body pt-2">
+          <div id="chipAreaOrientacion" class="d-none mb-3">
+            <span class="badge rounded-pill text-bg-light border text-dark px-3 py-2">
+              Tema: <strong id="textoAreaOrientacion"></strong>
+            </span>
+          </div>
+
+          <form id="formOrientacion" novalidate>
+            <div class="row g-2">
+              <div class="col-12">
+                <label for="oriNombre" class="form-label small fw-semibold mb-1">Tu nombre</label>
+                <input type="text" id="oriNombre" class="form-control rounded-3" required placeholder="Ej. Carlos Ramírez">
+                <div class="invalid-feedback">Escribe tu nombre.</div>
+              </div>
+              <div class="col-6">
+                <label for="oriCedula" class="form-label small fw-semibold mb-1">Cédula</label>
+                <input type="text" id="oriCedula" class="form-control rounded-3" inputmode="numeric" required placeholder="10203040">
+                <div class="invalid-feedback">Requerida.</div>
+              </div>
+              <div class="col-6">
+                <label for="oriWhatsapp" class="form-label small fw-semibold mb-1">WhatsApp</label>
+                <input type="tel" id="oriWhatsapp" class="form-control rounded-3" inputmode="tel" required placeholder="300 123 4567">
+                <div class="invalid-feedback">Requerido.</div>
+              </div>
+              <div class="col-12">
+                <label for="oriDuda" class="form-label small fw-semibold mb-1">¿Cuál es tu duda?</label>
+                <textarea id="oriDuda" class="form-control rounded-3" rows="2" required placeholder="Cuéntanos en pocas palabras qué pasó..."></textarea>
+                <div class="invalid-feedback">Escribe brevemente tu duda.</div>
+              </div>
+            </div>
+
+            <p class="small cj-text-slate mt-2 mb-3">
+              Atención 100% virtual con tiempo acotado. Somos firma privada, no abogados de oficio.
+            </p>
+
+            <div class="d-grid">
+              <button type="submit" id="btnEnviarOrientacion" class="btn btn-primary btn-lg rounded-pill">
+                Enviar mi consulta gratis
+              </button>
+            </div>
+          </form>
+
+          <!-- Confirmación simulada -->
+          <div id="exitoOrientacion" class="text-center py-3 d-none" role="status" aria-live="polite">
+            <div class="cj-icon-chip mx-auto mb-2 d-inline-flex align-items-center justify-content-center">
+              <i class="bi bi-check-lg fs-5" aria-hidden="true"></i>
+            </div>
+            <h3 class="h6 fw-bold mb-1" id="tituloExitoOrientacion">¡Consulta recibida!</h3>
+            <p class="small cj-text-slate mb-3" id="textoExitoOrientacion"></p>
+            <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-4" data-bs-dismiss="modal">Listo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHEET 2: COTIZAR REPRESENTACIÓN LEGAL (Fiel al formulario de pago de Regional de Abogados) -->
+  <div class="modal fade cj-sheet" id="modalCotizar" tabindex="-1" aria-labelledby="tituloModalCotizar" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="d-sm-none pt-2 d-flex justify-content-center"><span class="cj-handle"></span></div>
+        <div class="modal-header border-0 pb-1">
+          <div>
+            <span class="badge rounded-pill text-bg-light border text-secondary mb-1">Servicio privado de representación</span>
+            <h2 class="modal-title h5 fw-bold" id="tituloModalCotizar">Cotizar abogado para mi caso</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+
+        <div class="modal-body pt-2">
+          <p class="small cj-text-slate mb-3">
+            Usa esta opción si requieres que un abogado lleve tu proceso o te represente más allá de una consulta.
+          </p>
+
+          <form id="formCotizar" novalidate>
+            <div class="row g-2">
+              <div class="col-sm-6">
+                <label for="cotNombre" class="form-label small fw-semibold mb-1">Nombre completo</label>
+                <input type="text" id="cotNombre" class="form-control rounded-3" required placeholder="Tu nombre">
+                <div class="invalid-feedback">Ingresa tu nombre.</div>
+              </div>
+              <div class="col-sm-6">
+                <label for="cotTelefono" class="form-label small fw-semibold mb-1">Teléfono / WhatsApp</label>
+                <input type="tel" id="cotTelefono" class="form-control rounded-3" inputmode="tel" required placeholder="300 123 4567">
+                <div class="invalid-feedback">Ingresa tu teléfono.</div>
+              </div>
+              <div class="col-sm-7">
+                <label for="cotCorreo" class="form-label small fw-semibold mb-1">Correo electrónico</label>
+                <input type="email" id="cotCorreo" class="form-control rounded-3" required placeholder="correo@ejemplo.com">
+                <div class="invalid-feedback">Ingresa un correo válido.</div>
+              </div>
+              <div class="col-sm-5">
+                <label for="cotCiudad" class="form-label small fw-semibold mb-1">Ciudad</label>
+                <input type="text" id="cotCiudad" class="form-control rounded-3" placeholder="Opcional">
+              </div>
+              <div class="col-12">
+                <label for="cotAsunto" class="form-label small fw-semibold mb-1">Tema o asunto a cotizar</label>
+                <input type="text" id="cotAsunto" class="form-control rounded-3" required placeholder="Ej. Divorcio, demanda laboral, contrato...">
+                <div class="invalid-feedback">Indica el asunto.</div>
+              </div>
+              <div class="col-12">
+                <label for="cotDetalle" class="form-label small fw-semibold mb-1">Resumen breve (opcional)</label>
+                <textarea id="cotDetalle" class="form-control rounded-3" rows="2" placeholder="Detalles clave para estimar tu caso..."></textarea>
+              </div>
+              <div class="col-12">
+                <label for="cotArchivo" class="form-label small fw-semibold mb-1">Documento opcional</label>
+                <input type="file" id="cotArchivo" class="form-control form-control-sm rounded-3" accept=".pdf,.doc,.docx,.jpg,.png">
+              </div>
+            </div>
+
+            <div class="d-grid mt-3">
+              <button type="submit" id="btnEnviarCotizar" class="btn cj-btn-gold btn-lg rounded-pill">
+                Solicitar cotización
+              </button>
+            </div>
+          </form>
+
+          <div id="exitoCotizar" class="text-center py-3 d-none" role="status" aria-live="polite">
+            <div class="cj-icon-chip mx-auto mb-2 d-inline-flex align-items-center justify-content-center">
+              <i class="bi bi-check-lg fs-5" aria-hidden="true"></i>
+            </div>
+            <h3 class="h6 fw-bold mb-1" id="tituloExitoCotizar">Solicitud de cotización lista</h3>
+            <p class="small cj-text-slate mb-3" id="textoExitoCotizar"></p>
+            <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-4" data-bs-dismiss="modal">Cerrar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHEET 3: DETALLE RÁPIDO DE ÁREA -->
+  <div class="modal fade cj-sheet" id="modalArea" tabindex="-1" aria-labelledby="tituloModalArea" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="d-sm-none pt-2 d-flex justify-content-center"><span class="cj-handle"></span></div>
+        <div class="modal-header border-0 pb-1">
+          <h2 class="modal-title h5 fw-bold" id="tituloModalArea"></h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body pt-1">
+          <p class="small cj-text-slate mb-2">Te ayudamos en situaciones como:</p>
+          <ul id="listaModalArea" class="small ps-3 mb-3"></ul>
+          <div class="d-grid gap-2">
+            <button type="button" id="btnAreaOrientacion" class="btn btn-primary rounded-pill py-2">
+              Pedir orientación gratis en este tema
+            </button>
+            <button type="button" id="btnAreaCotizar" class="btn btn-outline-secondary rounded-pill py-2">
+              Cotizar representación
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHEET 4: LAS 4 REGLAS CLARAS DE LA ORIENTACIÓN GRATUITA -->
+  <div class="modal fade cj-sheet" id="modalReglas" tabindex="-1" aria-labelledby="tituloModalReglas" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="d-sm-none pt-2 d-flex justify-content-center"><span class="cj-handle"></span></div>
+        <div class="modal-header border-0 pb-1">
+          <h2 class="modal-title h5 fw-bold" id="tituloModalReglas">Reglas de la orientación gratuita</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body pt-2">
+          <ol class="small d-grid gap-2 ps-3 mb-3">
+            <li><strong>Una consulta por persona:</strong> la orientación inicial sin costo aplica una sola vez por usuario.</li>
+            <li><strong>Somos firma privada:</strong> no somos abogados de oficio ni estamos obligados a llevar procesos gratuitos.</li>
+            <li><strong>Tiempo acotado y 100% virtual:</strong> no atendemos consultas presenciales en ninguna región.</li>
+            <li><strong>Identificación básica:</strong> debes indicar tu nombre y número de cédula al consultar.</li>
+          </ol>
+          <div class="p-3 bg-light rounded-3 small cj-text-slate">
+            <strong>Privacidad (Demo):</strong> Este prototipo es demostrativo y no envía datos reales a ningún servidor externo.
+          </div>
+        </div>
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn btn-primary btn-sm rounded-pill px-4 w-100" data-bs-dismiss="modal">Entendido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const AREAS = [
+        {
+          id: 'familia',
+          titulo: 'Familia',
+          claves: 'Divorcio · Alimentos · Custodia',
+          icono: 'bi-people',
+          casos: [
+            'Divorcio de mutuo acuerdo o sin acuerdo.',
+            'Cuota alimentaria, custodia y visitas.',
+            'Separación de bienes y unión marital.'
+          ]
+        },
+        {
+          id: 'laboral',
+          titulo: 'Laboral',
+          claves: 'Despido · Liquidación · Salario',
+          icono: 'bi-briefcase',
+          casos: [
+            'Despido sin justa causa e indemnizaciones.',
+            'Revisión o cobro de liquidación y prestaciones.',
+            'Contratos y asesoría laboral para empresas.'
+          ]
+        },
+        {
+          id: 'civil',
+          titulo: 'Civil y Arriendos',
+          claves: 'Contratos · Deudas · Inmuebles',
+          icono: 'bi-house-door',
+          casos: [
+            'Problemas de arriendo y entrega de inmueble.',
+            'Cobro de deudas, letras o pagarés.',
+            'Incumplimiento de contratos y compraventas.'
+          ]
+        },
+        {
+          id: 'comercial',
+          titulo: 'Empresas',
+          claves: 'S.A.S. · Cartera · Socios',
+          icono: 'bi-building-check',
+          casos: [
+            'Creación de empresa S.A.S. y acuerdos de socios.',
+            'Contratos con clientes o proveedores.',
+            'Recuperación de cartera comercial.'
+          ]
+        },
+        {
+          id: 'estado',
+          titulo: 'Ante el Estado',
+          claves: 'Tutelas · Peticiones · Multas',
+          icono: 'bi-bank',
+          casos: [
+            'Acciones de tutela y derechos de petición.',
+            'Defensa ante multas o sanciones públicas.',
+            'Reclamaciones frente a entidades estatales.'
+          ]
+        },
+        {
+          id: 'herencias',
+          titulo: 'Herencias y Daños',
+          claves: 'Sucesiones · Indemnizaciones',
+          icono: 'bi-file-earmark-text',
+          casos: [
+            'Sucesiones y reparto de herencias.',
+            'Elaboración de testamentos.',
+            'Reclamos por accidentes o perjuicios.'
+          ]
+        }
+      ];
+
+      const gridAreas = document.getElementById('gridAreas');
+      const modalOrientacion = new bootstrap.Modal(document.getElementById('modalOrientacion'));
+      const modalCotizar = new bootstrap.Modal(document.getElementById('modalCotizar'));
+      const modalAreaEl = document.getElementById('modalArea');
+      const modalArea = new bootstrap.Modal(modalAreaEl);
+
+      const chipAreaOrientacion = document.getElementById('chipAreaOrientacion');
+      const textoAreaOrientacion = document.getElementById('textoAreaOrientacion');
+      const formOrientacion = document.getElementById('formOrientacion');
+      const exitoOrientacion = document.getElementById('exitoOrientacion');
+      const textoExitoOrientacion = document.getElementById('textoExitoOrientacion');
+      const btnEnviarOrientacion = document.getElementById('btnEnviarOrientacion');
+
+      const formCotizar = document.getElementById('formCotizar');
+      const exitoCotizar = document.getElementById('exitoCotizar');
+      const textoExitoCotizar = document.getElementById('textoExitoCotizar');
+      const btnEnviarCotizar = document.getElementById('btnEnviarCotizar');
+      const cotAsunto = document.getElementById('cotAsunto');
+
+      let areaActiva = null;
+
+      // Renderizar grilla 2x3 compacta
+      AREAS.forEach(function (area) {
+        const col = document.createElement('div');
+        col.className = 'col-6 col-md-4';
+        col.innerHTML =
+          '<button type="button" class="cj-surface cj-area-btn rounded-4 p-3 w-100 h-100 text-start d-flex flex-column justify-content-between" data-area="' + area.id + '">' +
+            '<div class="cj-icon-chip d-inline-flex align-items-center justify-content-center mb-2" aria-hidden="true">' +
+              '<i class="bi ' + area.icono + ' fs-5"></i>' +
+            '</div>' +
+            '<div>' +
+              '<span class="d-block fw-bold text-dark small mb-1">' + area.titulo + '</span>' +
+              '<span class="d-block cj-text-slate small lh-sm">' + area.claves + '</span>' +
+            '</div>' +
+          '</button>';
+        gridAreas.appendChild(col);
+      });
+
+      function abrirOrientacion(tema) {
+        formOrientacion.reset();
+        formOrientacion.classList.remove('was-validated', 'd-none');
+        exitoOrientacion.classList.add('d-none');
+
+        if (tema) {
+          textoAreaOrientacion.textContent = tema;
+          chipAreaOrientacion.classList.remove('d-none');
+        } else {
+          chipAreaOrientacion.classList.add('d-none');
+        }
+        modalOrientacion.show();
+      }
+
+      function abrirCotizar(tema) {
+        formCotizar.reset();
+        formCotizar.classList.remove('was-validated', 'd-none');
+        exitoCotizar.classList.add('d-none');
+        if (tema) {
+          cotAsunto.value = tema;
+        }
+        modalCotizar.show();
+      }
+
+      document.querySelectorAll('[data-open-orientacion]').forEach(function (btn) {
+        btn.addEventListener('click', function () { abrirOrientacion(''); });
+      });
+
+      document.querySelectorAll('[data-open-cotizar]').forEach(function (btn) {
+        btn.addEventListener('click', function () { abrirCotizar(''); });
+      });
+
+      gridAreas.addEventListener('click', function (e) {
+        const card = e.target.closest('[data-area]');
+        if (!card) return;
+        const id = card.getAttribute('data-area');
+        areaActiva = AREAS.find(function (a) { return a.id === id; });
+        if (!areaActiva) return;
+
+        document.getElementById('tituloModalArea').textContent = areaActiva.titulo;
+        document.getElementById('listaModalArea').innerHTML = areaActiva.casos.map(function (c) {
+          return '<li class="mb-1">' + c + '</li>';
+        }).join('');
+        modalArea.show();
+      });
+
+      document.getElementById('btnAreaOrientacion').addEventListener('click', function () {
+        const tema = areaActiva ? areaActiva.titulo : '';
+        modalAreaEl.addEventListener('hidden.bs.modal', function handler() {
+          modalAreaEl.removeEventListener('hidden.bs.modal', handler);
+          abrirOrientacion(tema);
+        });
+        modalArea.hide();
+      });
+
+      document.getElementById('btnAreaCotizar').addEventListener('click', function () {
+        const tema = areaActiva ? areaActiva.titulo : '';
+        modalAreaEl.addEventListener('hidden.bs.modal', function handler() {
+          modalAreaEl.removeEventListener('hidden.bs.modal', handler);
+          abrirCotizar(tema);
+        });
+        modalArea.hide();
+      });
+
+      formOrientacion.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!formOrientacion.checkValidity()) {
+          formOrientacion.classList.add('was-validated');
+          return;
+        }
+        btnEnviarOrientacion.disabled = true;
+        btnEnviarOrientacion.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Enviando...';
+
+        const nombre = document.getElementById('oriNombre').value.trim();
+        window.setTimeout(function () {
+          const radicado = Math.floor(1000 + Math.random() * 9000);
+          textoExitoOrientacion.textContent =
+            nombre + ', registramos tu consulta gratuita (Demo #CJ-' + radicado + '). En operación real te contactaríamos al WhatsApp indicado.';
+          formOrientacion.classList.add('d-none');
+          exitoOrientacion.classList.remove('d-none');
+          btnEnviarOrientacion.disabled = false;
+          btnEnviarOrientacion.textContent = 'Enviar mi consulta gratis';
+        }, 450);
+      });
+
+      formCotizar.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!formCotizar.checkValidity()) {
+          formCotizar.classList.add('was-validated');
+          return;
+        }
+        btnEnviarCotizar.disabled = true;
+        btnEnviarCotizar.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Procesando...';
+
+        const nombre = document.getElementById('cotNombre').value.trim();
+        const asunto = cotAsunto.value.trim();
+        window.setTimeout(function () {
+          const radicado = Math.floor(1000 + Math.random() * 9000);
+          textoExitoCotizar.textContent =
+            nombre + ', recibimos tu solicitud para cotizar "' + asunto + '" (Demo #CJ-' + radicado + '). Un abogado te enviaría la propuesta formal.';
+          formCotizar.classList.add('d-none');
+          exitoCotizar.classList.remove('d-none');
+          btnEnviarCotizar.disabled = false;
+          btnEnviarCotizar.textContent = 'Solicitar cotización';
+        }, 450);
+      });
+    })();
+  </script>
+</body>
+</html>

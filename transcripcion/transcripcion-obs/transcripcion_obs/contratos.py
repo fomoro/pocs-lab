@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Protocol
 
 FORMATOS_SALIDA = ("txt", "srt", "vtt", "tsv", "json")
+MODOS_PROGRESO = ("barra", "texto", "silencio")
 
 
 @dataclass(frozen=True)
@@ -16,6 +17,7 @@ class OpcionesTranscripcion:
     formato_salida: str = "txt"
     carpeta_salida: Path | None = None
     motor: str = "whisper"
+    progreso: str = "barra"
 
 
 @dataclass(frozen=True)

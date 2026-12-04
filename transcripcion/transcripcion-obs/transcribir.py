@@ -9,6 +9,7 @@ from transcripcion_obs import (
     OpcionesTranscripcion,
     transcribir_archivo,
 )
+from transcripcion_obs.contratos import MODOS_PROGRESO
 from transcripcion_obs.motores import listar_motores
 
 
@@ -50,6 +51,12 @@ def construir_parser() -> argparse.ArgumentParser:
         choices=listar_motores(),
         help="Motor de transcripción a utilizar (por defecto: whisper).",
     )
+    parser.add_argument(
+        "--progreso",
+        default="barra",
+        choices=MODOS_PROGRESO,
+        help="Cómo mostrar el avance: barra (barra de porcentaje), texto (frases en vivo) o silencio.",
+    )
     return parser
 
 
@@ -64,6 +71,7 @@ def main(argv: list[str] | None = None) -> int:
         formato_salida=args.formato,
         carpeta_salida=args.salida,
         motor=args.motor,
+        progreso=args.progreso,
     )
 
     try:

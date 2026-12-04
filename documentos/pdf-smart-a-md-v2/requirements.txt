@@ -1,0 +1,4 @@
+# Pipeline multi-pasada local para libros Smart (PDF -> PDF + Markdown GFM)
+pypdf>=7.2.0
+pillow>=13.0.0
+numpy>=2.0.0

@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consejo de Juristas S.A.S. — Firma privada de abogados y asesoría jurídica 100% virtual en Colombia. Orientación inicial gratuita y representación legal sin desplazamientos.">
+  <title>Consejo de Juristas | Abogados y Asesoría Jurídica Virtual</title>
+
+  <!-- Tipografía Inter (CDN) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 & Bootstrap Icons (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --cj-navy: #14283d;
+      --cj-navy-deep: #0c1a2a;
+      --cj-navy-soft: #eef2f6;
+      --cj-gold: #b89352;
+      --cj-gold-hover: #9f7c3f;
+      --cj-gold-soft: #f7f2e7;
+      --cj-slate: #495867;
+      --cj-bg: #f5f5f7;
+      --cj-surface: #ffffff;
+      --cj-border: rgba(20, 40, 61, 0.09);
+      --cj-radius-lg: 1.25rem;
+      --cj-radius-xl: 1.5rem;
+      --cj-shadow-subtle: 0 6px 24px rgba(12, 26, 42, 0.06);
+      --bs-font-sans-serif: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --bs-body-bg: var(--cj-bg);
+      --bs-body-color: var(--cj-navy-deep);
+      --bs-primary: var(--cj-navy);
+      --bs-primary-rgb: 20, 40, 61;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      padding-bottom: 5.5rem;
+    }
+
+    @media (min-width: 992px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    /* Accesibilidad: foco visible claro */
+    :focus-visible {
+      outline: 3px solid var(--cj-gold);
+      outline-offset: 2px;
+    }
+
+    /* Glassmorphism institucional */
+    .cj-glass-nav {
+      background-color: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--cj-border);
+    }
+
+    .cj-bottom-dock {
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--cj-border);
+      box-shadow: 0 -6px 24px rgba(12, 26, 42, 0.08);
+      z-index: 1030;
+    }
+
+    /* Tokens de marca */
+    .cj-brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--cj-navy);
+      flex-shrink: 0;
+    }
+
+    .cj-brand-divider {
+      width: 56px;
+      height: 2px;
+      background-color: var(--cj-gold);
+    }
+
+    .cj-hero {
+      background: linear-gradient(160deg, var(--cj-navy-deep) 0%, var(--cj-navy) 62%, #1d3957 100%);
+      color: var(--cj-surface);
+      border-radius: var(--cj-radius-xl);
+    }
+
+    .cj-text-gold {
+      color: var(--cj-gold);
+    }
+
+    .cj-text-slate {
+      color: var(--cj-slate);
+    }
+
+    .cj-badge-gold {
+      background-color: var(--cj-gold-soft);
+      color: #6f5321;
+      border: 1px solid rgba(184, 147, 82, 0.35);
+    }
+
+    .cj-badge-hero {
+      background-color: rgba(184, 147, 82, 0.16);
+      color: #e9d2a4;
+      border: 1px solid rgba(184, 147, 82, 0.4);
+    }
+
+    .cj-btn-navy {
+      background-color: var(--cj-navy);
+      border-color: var(--cj-navy);
+      color: var(--cj-surface);
+    }
+
+    .cj-btn-navy:hover,
+    .cj-btn-navy:focus {
+      background-color: var(--cj-navy-deep);
+      border-color: var(--cj-navy-deep);
+      color: var(--cj-surface);
+    }
+
+    .cj-btn-gold {
+      background-color: var(--cj-gold);
+      border-color: var(--cj-gold);
+      color: var(--cj-navy-deep);
+      font-weight: 600;
+    }
+
+    .cj-btn-gold:hover,
+    .cj-btn-gold:focus {
+      background-color: var(--cj-gold-hover);
+      border-color: var(--cj-gold-hover);
+      color: var(--cj-surface);
+    }
+
+    .cj-card {
+      background-color: var(--cj-surface);
+      border: 1px solid var(--cj-border);
+      border-radius: var(--cj-radius-lg);
+      box-shadow: var(--cj-shadow-subtle);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .cj-card-interactive:hover {
+      transform: translateY(-2px);
+      border-color: rgba(184, 147, 82, 0.55);
+      box-shadow: 0 12px 28px rgba(12, 26, 42, 0.09);
+    }
+
+    .cj-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--cj-navy-soft);
+      color: var(--cj-navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .cj-icon-box-gold {
+      background-color: var(--cj-gold-soft);
+      color: #7c5c24;
+    }
+
+    /* Touch-First: carrusel horizontal con scroll-snap en móvil */
+    .cj-swipe-row {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .cj-swipe-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cj-swipe-item {
+      flex: 0 0 84%;
+      scroll-snap-align: start;
+    }
+
+    @media (min-width: 768px) {
+      .cj-swipe-row {
+        display: flex;
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
+
+      .cj-swipe-item {
+        flex: 0 0 auto;
+      }
+    }
+
+    /* Pestañas estilo píldora sobrias */
+    .cj-pills .nav-link {
+      color: var(--cj-slate);
+      font-weight: 500;
+      border-radius: 0.85rem;
+    }
+
+    .cj-pills .nav-link.active {
+      background-color: var(--cj-navy);
+      color: var(--cj-surface);
+    }
+
+    /* Ergonomía a una mano: modales como Bottom Sheet en móvil */
+    @media (max-width: 575.98px) {
+      .cj-bottom-sheet .modal-dialog {
+        margin: 0;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .cj-bottom-sheet .modal-content {
+        border-radius: 1.5rem 1.5rem 0 0;
+        border-bottom: 0;
+        max-height: 88vh;
+      }
+
+      .cj-bottom-sheet .modal-body {
+        overflow-y: auto;
+      }
+    }
+
+    .cj-sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: rgba(20, 40, 61, 0.2);
+    }
+
+    .cj-footer {
+      background-color: var(--cj-navy-deep);
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .cj-footer a {
+      color: rgba(255, 255, 255, 0.78);
+      text-decoration: none;
+    }
+
+    .cj-footer a:hover {
+      color: var(--cj-gold);
+    }
+  </style>
+</head>
+<body>
+  <!-- Enlace de salto para accesibilidad -->
+  <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-sm cj-btn-navy z-3" href="#contenido-principal">
+    Ir al contenido principal
+  </a>
+
+  <!-- Aviso transparente de entorno POC demostrativo -->
+  <div class="bg-dark text-white-50 py-1 px-3 small text-center">
+    <span class="text-white fw-medium">Prototipo demostrativo (POC)</span> · Datos de contacto, casos y testimonios son ilustrativos y no representan métricas ni clientes confirmados.
+  </div>
+
+  <!-- Navegación superior sticky (Glassmorphism) -->
+  <header class="sticky-top cj-glass-nav">
+    <nav class="navbar navbar-expand-lg py-2" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="#inicio" aria-label="Consejo de Juristas - Inicio">
+          <span class="cj-brand-mark d-inline-flex align-items-center justify-content-center" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3V20M8 20H16M5 7H19" stroke="#C5A059" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M5 7L2.5 13C2.5 14.38 3.62 15.5 5 15.5C6.38 15.5 7.5 14.38 7.5 13L5 7Z" stroke="#C5A059" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M19 7L16.5 13C16.5 14.38 17.62 15.5 19 15.5C20.38 15.5 21.5 14.38 21.5 13L19 7Z" stroke="#C5A059" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="d-flex flex-column lh-1">
+            <span class="fw-bold text-uppercase tracking-tight fs-6 text-dark">Consejo de Juristas</span>
+            <span class="small cj-text-slate mt-1">Abogados y Asesoría Jurídica</span>
+          </span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuMovil" aria-controls="menuMovil" aria-label="Abrir menú de navegación">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse">
+          <ul class="navbar-nav ms-auto me-3 gap-lg-1 align-items-lg-center">
+            <li class="nav-item"><a class="nav-link px-2 fw-medium" href="#areas">Áreas de ayuda</a></li>
+            <li class="nav-item"><a class="nav-link px-2 fw-medium" href="#reglas">Reglas de orientación</a></li>
+            <li class="nav-item"><a class="nav-link px-2 fw-medium" href="#como-funciona">Cómo funciona</a></li>
+            <li class="nav-item"><a class="nav-link px-2 fw-medium" href="#experiencias">Experiencias</a></li>
+            <li class="nav-item"><a class="nav-link px-2 fw-medium" href="#solicitar-ayuda">Contacto</a></li>
+          </ul>
+          <a href="#solicitar-ayuda" class="btn cj-btn-navy rounded-pill px-3 py-2 fw-medium btn-sm" data-open-mode="orientacion">
+            <i class="bi bi-chat-left-text me-1" aria-hidden="true"></i>Orientación gratuita
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Menú Offcanvas para móvil -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="menuMovil" aria-labelledby="menuMovilLabel">
+    <div class="offcanvas-header border-bottom">
+      <div>
+        <h2 class="offcanvas-title h6 fw-bold text-uppercase mb-0" id="menuMovilLabel">Consejo de Juristas</h2>
+        <small class="cj-text-slate">Firma privada de servicios jurídicos</small>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar menú"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column justify-content-between">
+      <ul class="nav flex-column gap-2">
+        <li class="nav-item"><a class="nav-link text-dark fw-medium px-2 py-2 rounded-3" href="#inicio" data-bs-dismiss="offcanvas">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link text-dark fw-medium px-2 py-2 rounded-3" href="#areas" data-bs-dismiss="offcanvas">Áreas en las que te ayudamos</a></li>
+        <li class="nav-item"><a class="nav-link text-dark fw-medium px-2 py-2 rounded-3" href="#reglas" data-bs-dismiss="offcanvas">Reglas de la orientación gratuita</a></li>
+        <li class="nav-item"><a class="nav-link text-dark fw-medium px-2 py-2 rounded-3" href="#como-funciona" data-bs-dismiss="offcanvas">Cómo funciona (100% virtual)</a></li>
+        <li class="nav-item"><a class="nav-link text-dark fw-medium px-2 py-2 rounded-3" href="#experiencias" data-bs-dismiss="offcanvas">Experiencias demostrativas</a></li>
+        <li class="nav-item"><a class="nav-link text-dark fw-medium px-2 py-2 rounded-3" href="#solicitar-ayuda" data-bs-dismiss="offcanvas">Solicitar ayuda o cotizar</a></li>
+      </ul>
+      <div class="d-grid gap-2 pt-3 border-top">
+        <a href="#solicitar-ayuda" class="btn cj-btn-navy rounded-pill py-2" data-bs-dismiss="offcanvas" data-open-mode="orientacion">
+          Escribir mi consulta gratuita
+        </a>
+        <a href="#solicitar-ayuda" class="btn btn-outline-secondary rounded-pill py-2" data-bs-dismiss="offcanvas" data-open-mode="representacion">
+          Cotizar representación legal
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main id="contenido-principal">
+    <!-- 1. HERO: Claridad inmediata + cero fricción (sin registro) -->
+    <section id="inicio" class="py-3 py-lg-4">
+      <div class="container">
+        <div class="cj-hero p-4 p-md-5 shadow-sm">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+              <div class="d-inline-flex align-items-center gap-2 rounded-pill px-3 py-1 small fw-medium cj-badge-hero mb-3">
+                <i class="bi bi-shield-check" aria-hidden="true"></i>
+                <span>Orientación jurídica virtual en toda Colombia · Sin crear cuenta</span>
+              </div>
+
+              <h1 class="display-6 fw-bold mb-3">
+                ¿Tienes un problema legal y no sabes por dónde empezar? Aquí encuentras orientación clara hoy mismo.
+              </h1>
+
+              <p class="lead text-white-50 fs-6 fs-md-5 mb-4">
+                En <strong class="text-white">Consejo de Juristas</strong> te ofrecemos una <strong class="text-white">orientación jurídica virtual inicial sin costo</strong> para entender tu situación y tus opciones. Y si tu caso requiere representación legal, puedes cotizar directamente con nuestros abogados.
+              </p>
+
+              <div class="d-flex flex-column flex-sm-row gap-2 gap-sm-3 mb-4">
+                <a href="#solicitar-ayuda" class="btn cj-btn-gold btn-lg rounded-pill px-4" data-open-mode="orientacion">
+                  <i class="bi bi-send me-2" aria-hidden="true"></i>Consultar gratis ahora
+                </a>
+                <a href="#solicitar-ayuda" class="btn btn-outline-light btn-lg rounded-pill px-4" data-open-mode="representacion">
+                  Cotizar representación
+                </a>
+              </div>
+
+              <div class="d-flex flex-wrap gap-3 small text-white-50">
+                <span><i class="bi bi-check2-circle cj-text-gold me-1" aria-hidden="true"></i>100% virtual, sin desplazamientos</span>
+                <span><i class="bi bi-check2-circle cj-text-gold me-1" aria-hidden="true"></i>Atendido por abogados</span>
+                <span><i class="bi bi-check2-circle cj-text-gold me-1" aria-hidden="true"></i>Firma privada independiente</span>
+              </div>
+            </div>
+
+            <!-- Tarjeta resumen de valor visible en escritorio y compacta en móvil -->
+            <div class="col-lg-5">
+              <div class="bg-white text-dark rounded-4 p-4 shadow-sm">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <span class="badge rounded-pill cj-badge-gold px-3 py-2">Dos formas de ayudarte</span>
+                  <span class="small cj-text-slate">Sin registro previo</span>
+                </div>
+
+                <div class="d-flex gap-3 pb-3 mb-3 border-bottom">
+                  <div class="cj-icon-box cj-icon-box-gold" aria-hidden="true">
+                    <i class="bi bi-chat-square-dots"></i>
+                  </div>
+                  <div>
+                    <h2 class="h6 fw-bold mb-1">1. Orientación inicial gratuita</h2>
+                    <p class="small cj-text-slate mb-2">Escríbenos tu duda puntual desde cualquier región del país y recibe una primera guía jurídica virtual.</p>
+                    <a href="#solicitar-ayuda" class="small fw-semibold text-decoration-none text-dark" data-open-mode="orientacion">
+                      Iniciar consulta gratuita <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="d-flex gap-3">
+                  <div class="cj-icon-box" aria-hidden="true">
+                    <i class="bi bi-briefcase"></i>
+                  </div>
+                  <div>
+                    <h2 class="h6 fw-bold mb-1">2. Representación y gestión de caso</h2>
+                    <p class="small cj-text-slate mb-2">Si necesitas abogado para un proceso judicial, trámite o defensa, te enviamos una cotización transparente.</p>
+                    <a href="#solicitar-ayuda" class="small fw-semibold text-decoration-none text-dark" data-open-mode="representacion">
+                      Solicitar cotización formal <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PROPUESTA DE VALOR: ¿Por qué 100% virtual? -->
+    <section class="py-4" aria-labelledby="titulo-virtual">
+      <div class="container">
+        <div class="row align-items-end mb-3">
+          <div class="col-lg-8">
+            <span class="small fw-semibold text-uppercase cj-text-gold">Atención 100% virtual en Colombia</span>
+            <h2 id="titulo-virtual" class="h3 fw-bold mt-1 mb-0">Orientación legal ordenada, cercana y sin perder tiempo en traslados</h2>
+          </div>
+          <div class="col-lg-4 text-lg-end mt-2 mt-lg-0">
+            <span class="small cj-text-slate d-md-none"><i class="bi bi-arrow-left-right me-1" aria-hidden="true"></i>Desliza para ver beneficios</span>
+          </div>
+        </div>
+
+        <div class="cj-swipe-row row g-3 pb-2 pb-md-0">
+          <div class="cj-swipe-item col-md-6 col-lg-3">
+            <article class="cj-card p-4 h-100">
+              <div class="cj-icon-box mb-3" aria-hidden="true"><i class="bi bi-geo-alt"></i></div>
+              <h3 class="h6 fw-bold mb-2">Desde cualquier región</h3>
+              <p class="small cj-text-slate mb-0">Recibe orientación jurídica desde tu celular o computador, sin importar la ciudad o municipio donde estés.</p>
+            </article>
+          </div>
+          <div class="cj-swipe-item col-md-6 col-lg-3">
+            <article class="cj-card p-4 h-100">
+              <div class="cj-icon-box mb-3" aria-hidden="true"><i class="bi bi-folder-check"></i></div>
+              <h3 class="h6 fw-bold mb-2">Seguimiento organizado</h3>
+              <p class="small cj-text-slate mb-0">La comunicación y los documentos electrónicos mantienen un historial claro de tu consulta y de cada avance.</p>
+            </article>
+          </div>
+          <div class="cj-swipe-item col-md-6 col-lg-3">
+            <article class="cj-card p-4 h-100">
+              <div class="cj-icon-box mb-3" aria-hidden="true"><i class="bi bi-clock"></i></div>
+              <h3 class="h6 fw-bold mb-2">Sin desplazamientos</h3>
+              <p class="small cj-text-slate mb-0">Evita filas, tráfico y reuniones físicas innecesarias. Todo el proceso se coordina de manera digital.</p>
+            </article>
+          </div>
+          <div class="cj-swipe-item col-md-6 col-lg-3">
+            <article class="cj-card p-4 h-100">
+              <div class="cj-icon-box cj-icon-box-gold mb-3" aria-hidden="true"><i class="bi bi-person-badge"></i></div>
+              <h3 class="h6 fw-bold mb-2">Criterio de abogado</h3>
+              <p class="small cj-text-slate mb-0">Tu situación es revisada con criterio jurídico real para darte respuestas prácticas y sin tecnicismos confusos.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ÁREAS DE AYUDA CON BUSCADOR Y DETALLE INTERACTIVO -->
+    <section id="areas" class="py-4 py-lg-5" aria-labelledby="titulo-areas">
+      <div class="container">
+        <div class="row align-items-end g-3 mb-4">
+          <div class="col-lg-7">
+            <span class="small fw-semibold text-uppercase cj-text-gold">¿En qué podemos ayudarte?</span>
+            <h2 id="titulo-areas" class="h3 fw-bold mt-1 mb-2">Áreas de asesoría y defensa jurídica</h2>
+            <p class="cj-text-slate mb-0">Busca tu situación o toca un área para ver ejemplos concretos y solicitar orientación directa.</p>
+          </div>
+          <div class="col-lg-5">
+            <label for="buscadorAreas" class="form-label visually-hidden">Buscar tema o problema legal</label>
+            <div class="input-group">
+              <span class="input-group-text bg-white border-end-0 rounded-start-pill ps-3">
+                <i class="bi bi-search cj-text-slate" aria-hidden="true"></i>
+              </span>
+              <input type="search" id="buscadorAreas" class="form-control border-start-0 rounded-end-pill py-2" placeholder="Ej. divorcio, despido, arriendo, herencia, tutela...">
+            </div>
+          </div>
+        </div>
+
+        <!-- Lista de áreas renderizada en grilla responsive -->
+        <div id="gridAreas" class="row g-3" aria-live="polite"></div>
+
+        <!-- Estado vacío cuando la búsqueda no arroja coincidencias -->
+        <div id="estadoVacioAreas" class="cj-card p-4 p-md-5 text-center d-none">
+          <div class="cj-icon-box cj-icon-box-gold mx-auto mb-3" aria-hidden="true">
+            <i class="bi bi-search"></i>
+          </div>
+          <h3 class="h5 fw-bold mb-2">No encontramos un área con esa palabra exacta</h3>
+          <p class="cj-text-slate mb-3">No te preocupes: cuéntanos tu caso en tus propias palabras y un abogado te orientará sobre el camino adecuado.</p>
+          <div class="d-flex flex-wrap justify-content-center gap-2">
+            <button type="button" id="btnLimpiarBusqueda" class="btn btn-outline-secondary rounded-pill px-4">Ver todas las áreas</button>
+            <a href="#solicitar-ayuda" class="btn cj-btn-navy rounded-pill px-4" data-open-mode="orientacion">Consultar mi caso igual</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. REGLAS CLARAS DE LA ORIENTACIÓN GRATUITA (Modelo Regional de Abogados) -->
+    <section id="reglas" class="py-4" aria-labelledby="titulo-reglas">
+      <div class="container">
+        <div class="cj-card p-4 p-md-5">
+          <div class="row g-4 align-items-start">
+            <div class="col-lg-4">
+              <span class="badge rounded-pill cj-badge-gold px-3 py-2 mb-3">Transparencia desde el inicio</span>
+              <h2 id="titulo-reglas" class="h3 fw-bold mb-3">Reglas de la orientación jurídica virtual</h2>
+              <p class="cj-text-slate mb-3">
+                Queremos que sepas exactamente cómo funciona nuestra orientación sin costo y cuándo aplica un servicio privado de representación.
+              </p>
+              <div class="alert alert-light border small mb-0">
+                <strong class="d-block mb-1"><i class="bi bi-building me-1" aria-hidden="true"></i>Firma privada independiente</strong>
+                Consejo de Juristas S.A.S. es una firma privada de servicios jurídicos. No somos una entidad pública ni abogados de oficio.
+              </div>
+            </div>
+
+            <div class="col-lg-8">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="p-3 bg-light rounded-4 h-100">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <span class="badge rounded-pill text-bg-dark">1</span>
+                      <h3 class="h6 fw-bold mb-0">Una orientación gratuita por usuario</h3>
+                    </div>
+                    <p class="small cj-text-slate mb-0">Para poder ayudar a más personas en todo el país, la orientación inicial sin costo se habilita una vez por consultante.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="p-3 bg-light rounded-4 h-100">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <span class="badge rounded-pill text-bg-dark">2</span>
+                      <h3 class="h6 fw-bold mb-0">Tiempo acotado y carácter orientador</h3>
+                    </div>
+                    <p class="small cj-text-slate mb-0">La orientación inicial busca ubicarte jurídicamente y cuenta con tiempo limitado; no obliga a la firma a asumir representación gratuita.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="p-3 bg-light rounded-4 h-100">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <span class="badge rounded-pill text-bg-dark">3</span>
+                      <h3 class="h6 fw-bold mb-0">Atención exclusivamente virtual</h3>
+                    </div>
+                    <p class="small cj-text-slate mb-0">Todo el acompañamiento inicial se realiza por canales digitales; no atendemos consultas presenciales sin cita previa.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="p-3 bg-light rounded-4 h-100">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <span class="badge rounded-pill text-bg-dark">4</span>
+                      <h3 class="h6 fw-bold mb-0">Identificación básica del consultante</h3>
+                    </div>
+                    <p class="small cj-text-slate mb-0">Para atender tu consulta de forma ordenada y responsable, te pediremos nombre completo y número de documento.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CÓMO FUNCIONA (Proceso de 4 pasos) -->
+    <section id="como-funciona" class="py-4 py-lg-5" aria-labelledby="titulo-proceso">
+      <div class="container">
+        <div class="text-center mx-auto mb-4">
+          <span class="small fw-semibold text-uppercase cj-text-gold">Proceso simple</span>
+          <h2 id="titulo-proceso" class="h3 fw-bold mt-1 mb-2">Así recibes ayuda sin complicarte</h2>
+          <p class="cj-text-slate mb-0">Cuatro pasos claros desde tu primera duda hasta la solución de tu caso.</p>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-sm-6 col-lg-3">
+            <div class="cj-card p-4 h-100">
+              <span class="badge rounded-pill cj-badge-gold mb-3">Paso 1</span>
+              <h3 class="h6 fw-bold mb-2">Cuéntanos tu situación</h3>
+              <p class="small cj-text-slate mb-0">Envías tu consulta sin crear cuenta ni contraseñas, eligiendo el tema de tu caso.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="cj-card p-4 h-100">
+              <span class="badge rounded-pill cj-badge-gold mb-3">Paso 2</span>
+              <h3 class="h6 fw-bold mb-2">Orientación inicial</h3>
+              <p class="small cj-text-slate mb-0">Un abogado revisa tu inquietud y te explica con claridad tus derechos y opciones.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="cj-card p-4 h-100">
+              <span class="badge rounded-pill cj-badge-gold mb-3">Paso 3</span>
+              <h3 class="h6 fw-bold mb-2">Ruta o cotización</h3>
+              <p class="small cj-text-slate mb-0">Si requieres representación formal, recibes un alcance claro y presupuesto antes de decidir.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="cj-card p-4 h-100">
+              <span class="badge rounded-pill cj-badge-gold mb-3">Paso 4</span>
+              <h3 class="h6 fw-bold mb-2">Acompañamiento digital</h3>
+              <p class="small cj-text-slate mb-0">Gestionamos acciones judiciales o extrajudiciales manteniéndote informado en cada etapa.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EXPERIENCIAS DEMOSTRATIVAS Y RESPALDO INSTITUCIONAL -->
+    <section id="experiencias" class="py-4" aria-labelledby="titulo-experiencias">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+          <div>
+            <span class="small fw-semibold text-uppercase cj-text-gold">Experiencias de usuarios</span>
+            <h2 id="titulo-experiencias" class="h3 fw-bold mt-1 mb-0">Lo que valoran quienes buscan orientación clara</h2>
+          </div>
+          <span class="badge rounded-pill text-bg-light border text-secondary">Ejemplos demostrativos del POC</span>
+        </div>
+
+        <div class="cj-swipe-row row g-3 pb-2 pb-md-0 mb-4">
+          <div class="cj-swipe-item col-md-4">
+            <figure class="cj-card p-4 h-100 mb-0 d-flex flex-column justify-content-between">
+              <blockquote class="blockquote fs-6 mb-3">
+                <p class="mb-0">“Tenía dudas urgentes sobre una liquidación laboral y no sabía si firmar. En la orientación virtual me explicaron mis derechos paso a paso y sin rodeos.”</p>
+              </blockquote>
+              <figcaption class="small cj-text-slate border-top pt-3">
+                <strong class="text-dark d-block">Carolina M. · Bucaramanga</strong>
+                Caso ilustrativo · Derecho Laboral
+              </figcaption>
+            </figure>
+          </div>
+          <div class="cj-swipe-item col-md-4">
+            <figure class="cj-card p-4 h-100 mb-0 d-flex flex-column justify-content-between">
+              <blockquote class="blockquote fs-6 mb-3">
+                <p class="mb-0">“Necesitaba iniciar un acuerdo de custodia desde otra ciudad. Pude cotizar la representación y enviar documentos de forma virtual sin perder días de trabajo.”</p>
+              </blockquote>
+              <figcaption class="small cj-text-slate border-top pt-3">
+                <strong class="text-dark d-block">Andrés R. · Pereira</strong>
+                Caso ilustrativo · Derecho de Familia
+              </figcaption>
+            </figure>
+          </div>
+          <div class="cj-swipe-item col-md-4">
+            <figure class="cj-card p-4 h-100 mb-0 d-flex flex-column justify-content-between">
+              <blockquote class="blockquote fs-6 mb-3">
+                <p class="mb-0">“Como pequeña empresa nos ayudaron a revisar un contrato comercial y evitar un conflicto costoso. Muy serios y claros con los honorarios.”</p>
+              </blockquote>
+              <figcaption class="small cj-text-slate border-top pt-3">
+                <strong class="text-dark d-block">Diana P. · Bogotá</strong>
+                Caso ilustrativo · Derecho Comercial
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Franja de respaldo profesional transparente -->
+        <div class="cj-card p-4">
+          <div class="row g-3 align-items-center">
+            <div class="col-lg-4">
+              <h3 class="h6 fw-bold text-uppercase mb-1">Respaldo y estándares profesionales</h3>
+              <p class="small cj-text-slate mb-0">Actuamos conforme a la normativa colombiana y al ejercicio verificable de la abogacía.</p>
+            </div>
+            <div class="col-lg-8">
+              <div class="row g-2 small">
+                <div class="col-sm-6 col-md-3">
+                  <div class="p-2 bg-light rounded-3 text-center fw-medium h-100 d-flex align-items-center justify-content-center">
+                    Registro SIRNA verificable
+                  </div>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                  <div class="p-2 bg-light rounded-3 text-center fw-medium h-100 d-flex align-items-center justify-content-center">
+                    Reserva profesional
+                  </div>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                  <div class="p-2 bg-light rounded-3 text-center fw-medium h-100 d-flex align-items-center justify-content-center">
+                    Protección de datos (Ley 1581)
+                  </div>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                  <div class="p-2 bg-light rounded-3 text-center fw-medium h-100 d-flex align-items-center justify-content-center">
+                    Cobertura nacional virtual
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CENTRO DE CONTACTO Y SOLICITUD (Doble flujo: Orientación gratuita vs Cotizar representación) -->
+    <section id="solicitar-ayuda" class="py-4 py-lg-5" aria-labelledby="titulo-solicitar">
+      <div class="container">
+        <div class="row g-4">
+          <!-- Columna izquierda: información directa -->
+          <div class="col-lg-5">
+            <span class="small fw-semibold text-uppercase cj-text-gold">Contacto directo</span>
+            <h2 id="titulo-solicitar" class="h3 fw-bold mt-1 mb-3">Cuéntanos tu caso sin crear cuenta</h2>
+            <p class="cj-text-slate mb-4">
+              Elige si necesitas una <strong>orientación inicial gratuita</strong> para resolver tu duda o si prefieres <strong>cotizar la representación</strong> de un abogado para llevar tu proceso.
+            </p>
+
+            <div class="cj-card p-4 mb-3">
+              <h3 class="h6 fw-bold mb-3">Canales demostrativos de atención</h3>
+              <ul class="list-unstyled d-grid gap-3 mb-0 small">
+                <li class="d-flex align-items-start gap-3">
+                  <span class="cj-icon-box" aria-hidden="true"><i class="bi bi-whatsapp"></i></span>
+                  <div>
+                    <strong class="d-block text-dark">Línea de orientación virtual (Demo)</strong>
+                    <span class="cj-text-slate">+57 300 000 0000 · Solo demostrativo</span>
+                  </div>
+                </li>
+                <li class="d-flex align-items-start gap-3">
+                  <span class="cj-icon-box" aria-hidden="true"><i class="bi bi-envelope"></i></span>
+                  <div>
+                    <strong class="d-block text-dark">Correo institucional (Demo)</strong>
+                    <span class="cj-text-slate">orientacion@consejodejuristas.com</span>
+                  </div>
+                </li>
+                <li class="d-flex align-items-start gap-3">
+                  <span class="cj-icon-box" aria-hidden="true"><i class="bi bi-clock-history"></i></span>
+                  <div>
+                    <strong class="d-block text-dark">Horario de respuesta referencial</strong>
+                    <span class="cj-text-slate">Lunes a viernes: 8:00 a. m. – 6:00 p. m. · Sábados: 8:00 a. m. – 1:00 p. m.</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="accordion" id="faqRapido">
+              <div class="accordion-item rounded-4 overflow-hidden border">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed fw-semibold small" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">
+                    ¿Tengo que pagar algo para hacer mi primera consulta?
+                  </button>
+                </h3>
+                <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqRapido">
+                  <div class="accordion-body small cj-text-slate">
+                    No. La primera orientación virtual es gratuita y te sirve para entender tu situación. Solo si decides contratar representación legal se acuerdan honorarios y costos por escrito.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item rounded-4 overflow-hidden border mt-2">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed fw-semibold small" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                    ¿Atienden casos fuera de Bogotá?
+                  </button>
+                </h3>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqRapido">
+                  <div class="accordion-body small cj-text-slate">
+                    Sí. Toda la orientación inicial es 100% virtual con cobertura en cualquier municipio o departamento de Colombia.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna derecha: formulario interactivo con pestañas y estados -->
+          <div class="col-lg-7">
+            <div class="cj-card p-4 p-md-5">
+              <!-- Selector de modalidad -->
+              <ul class="nav nav-pills nav-fill cj-pills bg-light p-1 rounded-4 mb-4" id="tabsSolicitud" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active py-2" id="tab-orientacion" data-bs-toggle="pill" data-bs-target="#panel-formulario" type="button" role="tab" aria-controls="panel-formulario" aria-selected="true" data-mode="orientacion">
+                    <i class="bi bi-chat-left-text me-1" aria-hidden="true"></i>Orientación gratuita
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link py-2" id="tab-representacion" data-bs-toggle="pill" data-bs-target="#panel-formulario" type="button" role="tab" aria-controls="panel-formulario" aria-selected="false" data-mode="representacion">
+                    <i class="bi bi-briefcase me-1" aria-hidden="true"></i>Cotizar representación
+                  </button>
+                </li>
+              </ul>
+
+              <!-- Contexto dinámico según modalidad -->
+              <div id="alertaModalidad" class="alert alert-light border rounded-4 small mb-4" role="status">
+                <strong class="d-block text-dark mb-1">Orientación jurídica virtual inicial sin costo</strong>
+                <span>Describe tu duda principal. Se permite una orientación gratuita por usuario y es necesario identificarte con tu nombre y documento.</span>
+              </div>
+
+              <!-- Estado de error general (si falla validación) -->
+              <div id="alertaErrorForm" class="alert alert-danger rounded-4 small d-none" role="alert">
+                <i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>
+                Por favor completa los campos obligatorios marcados antes de enviar tu solicitud.
+              </div>
+
+              <!-- Formulario -->
+              <form id="formSolicitud" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="inputNombre" class="form-label small fw-semibold">Nombre completo <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="inputNombre" name="nombre" required placeholder="Ej. Laura Gómez">
+                    <div class="invalid-feedback">Ingresa tu nombre completo.</div>
+                  </div>
+
+                  <div class="col-md-6" id="grupoDocumento">
+                    <label for="inputDocumento" class="form-label small fw-semibold">Número de cédula <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="inputDocumento" name="documento" required inputmode="numeric" placeholder="Ej. 1020304050">
+                    <div class="invalid-feedback">Ingresa tu número de documento para identificar la consulta.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="inputTelefono" class="form-label small fw-semibold">Teléfono o WhatsApp <span class="text-danger">*</span></label>
+                    <input type="tel" class="form-control" id="inputTelefono" name="telefono" required placeholder="Ej. 300 123 4567">
+                    <div class="invalid-feedback">Ingresa un teléfono válido para contactarte.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="inputCorreo" class="form-label small fw-semibold">Correo electrónico <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" id="inputCorreo" name="correo" required placeholder="nombre@correo.com">
+                    <div class="invalid-feedback">Ingresa un correo electrónico válido.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="inputCiudad" class="form-label small fw-semibold">Ciudad o municipio</label>
+                    <input type="text" class="form-control" id="inputCiudad" name="ciudad" placeholder="Ej. Medellín, Cali, Bogotá...">
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="selectArea" class="form-label small fw-semibold">Área de tu consulta <span class="text-danger">*</span></label>
+                    <select class="form-select" id="selectArea" name="area" required>
+                      <option value="">Selecciona un área...</option>
+                      <option value="Derecho de Familia">Derecho de Familia</option>
+                      <option value="Derecho Laboral">Derecho Laboral</option>
+                      <option value="Derecho Civil e Inmobiliario">Derecho Civil e Inmobiliario</option>
+                      <option value="Derecho Comercial y Societario">Derecho Comercial y Societario</option>
+                      <option value="Derecho Administrativo">Derecho Administrativo</option>
+                      <option value="Sucesiones y Responsabilidad Civil">Sucesiones y Responsabilidad Civil</option>
+                      <option value="Otro tema jurídico">Otro tema jurídico</option>
+                    </select>
+                    <div class="invalid-feedback">Selecciona el área relacionada con tu caso.</div>
+                  </div>
+
+                  <!-- Campo adicional visible en modo Cotizar Representación -->
+                  <div class="col-12 d-none" id="grupoAsunto">
+                    <label for="inputAsunto" class="form-label small fw-semibold">Asunto del caso a cotizar <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="inputAsunto" name="asunto" placeholder="Ej. Demanda ejecutiva, divorcio contencioso, defensa laboral...">
+                    <div class="invalid-feedback">Indica brevemente el asunto del proceso a cotizar.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="inputDetalle" class="form-label small fw-semibold">Cuéntanos brevemente tu situación <span class="text-danger">*</span></label>
+                    <textarea class="form-control" id="inputDetalle" name="detalle" rows="4" required placeholder="Explica qué ocurrió, fechas importantes y qué necesitas resolver..."></textarea>
+                    <div class="invalid-feedback">Describe brevemente tu situación para poder orientarte.</div>
+                  </div>
+
+                  <!-- Adjunto opcional para modo Cotizar Representación -->
+                  <div class="col-12 d-none" id="grupoArchivo">
+                    <label for="inputArchivo" class="form-label small fw-semibold">Adjuntar documento de referencia (opcional)</label>
+                    <input class="form-control" type="file" id="inputArchivo" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+                    <div class="form-text">En este prototipo el archivo no se sube a ningún servidor; solo se simula la selección.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="checkReglas" required>
+                      <label class="form-check-label small cj-text-slate" for="checkReglas">
+                        Entiendo las reglas de atención virtual y autorizo el uso de mis datos solo para responder esta simulación de consulta. <span class="text-danger">*</span>
+                      </label>
+                      <div class="invalid-feedback">Debes confirmar este campo para continuar.</div>
+                    </div>
+                  </div>
+
+                  <div class="col-12 d-grid d-sm-flex align-items-center justify-content-between gap-2 pt-2">
+                    <button type="submit" id="btnEnviar" class="btn cj-btn-navy btn-lg rounded-pill px-4">
+                      <span id="textoBtnEnviar">Enviar orientación gratuita</span>
+                    </button>
+                    <span class="small cj-text-slate">Simulación local · Sin envío real</span>
+                  </div>
+                </div>
+              </form>
+
+              <!-- Estado de éxito (oculto hasta enviar) -->
+              <div id="estadoExitoForm" class="text-center py-4 d-none" role="status" aria-live="polite">
+                <div class="cj-icon-box cj-icon-box-gold mx-auto mb-3" aria-hidden="true">
+                  <i class="bi bi-check-lg"></i>
+                </div>
+                <span class="badge rounded-pill cj-badge-gold mb-2" id="radicadoDemo">Radicado demo #CJ-0000</span>
+                <h3 class="h4 fw-bold mb-2">Solicitud registrada en el prototipo</h3>
+                <p class="cj-text-slate mb-4" id="resumenExito"></p>
+                <button type="button" id="btnNuevaSolicitud" class="btn btn-outline-secondary rounded-pill px-4">
+                  Realizar otra simulación
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página institucional -->
+  <footer class="cj-footer py-5 mt-4">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
+        <div class="col-lg-5">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="fw-bold text-uppercase text-white">Consejo de Juristas</span>
+          </div>
+          <div class="cj-brand-divider mb-3"></div>
+          <p class="small mb-2">
+            <strong>Consejo de Juristas S.A.S.</strong> — Firma privada de abogados y asesoría jurídica 100% virtual en Colombia.
+          </p>
+          <p class="small text-white-50 mb-0">
+            Prototipo demostrativo en HTML y Bootstrap 5.3. La marca, razón social y datos de contacto son propuestas en validación.
+          </p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h2 class="h6 text-white fw-semibold mb-3">Navegación</h2>
+          <ul class="list-unstyled small d-grid gap-2 mb-0">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#areas">Áreas de ayuda</a></li>
+            <li><a href="#reglas">Reglas de orientación</a></li>
+            <li><a href="#como-funciona">Cómo funciona</a></li>
+            <li><a href="#solicitar-ayuda">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h2 class="h6 text-white fw-semibold mb-3">Documentos legales (Demo)</h2>
+          <ul class="list-unstyled small d-grid gap-2 mb-0">
+            <li><a href="#solicitar-ayuda" data-legal-doc="privacidad">Política de privacidad y datos</a></li>
+            <li><a href="#solicitar-ayuda" data-legal-doc="terminos">Términos y condiciones de uso</a></li>
+            <li><a href="#solicitar-ayuda" data-legal-doc="descargo">Descargo de responsabilidad</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-white-50">
+        <span>© 2026 Consejo de Juristas S.A.S. (Propuesta POC).</span>
+        <span>Atención 100% virtual en Colombia</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barra inferior móvil (Ergonomía a una mano, visible solo en móvil/tablet) -->
+  <nav class="cj-bottom-dock fixed-bottom d-lg-none py-2 px-3" aria-label="Acciones rápidas móviles">
+    <div class="d-flex align-items-center justify-content-between gap-2">
+      <a href="#areas" class="btn btn-light btn-sm rounded-pill px-3 flex-fill fw-medium">
+        <i class="bi bi-grid me-1" aria-hidden="true"></i>Áreas
+      </a>
+      <a href="#solicitar-ayuda" class="btn cj-btn-navy btn-sm rounded-pill px-3 flex-fill fw-semibold" data-open-mode="orientacion">
+        <i class="bi bi-chat-left-text me-1" aria-hidden="true"></i>Consulta gratis
+      </a>
+      <a href="#solicitar-ayuda" class="btn cj-btn-gold btn-sm rounded-pill px-3 flex-fill" data-open-mode="representacion">
+        <i class="bi bi-briefcase me-1" aria-hidden="true"></i>Cotizar
+      </a>
+    </div>
+  </nav>
+
+  <!-- Modal / Bottom Sheet de detalle de área jurídica -->
+  <div class="modal fade cj-bottom-sheet" id="modalArea" tabindex="-1" aria-labelledby="modalAreaTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="d-sm-none pt-2 pb-1 d-flex justify-content-center">
+          <span class="cj-sheet-handle" aria-hidden="true"></span>
+        </div>
+        <div class="modal-header border-bottom">
+          <div>
+            <span class="badge rounded-pill cj-badge-gold mb-1">Área de asesoría</span>
+            <h2 class="modal-title h5 fw-bold mb-0" id="modalAreaTitulo"></h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar detalle"></button>
+        </div>
+        <div class="modal-body">
+          <p class="cj-text-slate mb-3" id="modalAreaResumen"></p>
+          <h3 class="h6 fw-bold mb-2">Situaciones frecuentes que atendemos:</h3>
+          <ul class="small cj-text-slate ps-3 mb-3" id="modalAreaLista"></ul>
+          <div class="alert alert-light border small mb-0">
+            <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+            Puedes recibir una <strong>orientación inicial gratuita</strong> o solicitar <strong>cotización de representación</strong> para esta área.
+          </div>
+        </div>
+        <div class="modal-footer border-top d-grid d-sm-flex gap-2">
+          <button type="button" id="btnModalCotizar" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">
+            Cotizar representación
+          </button>
+          <button type="button" id="btnModalOrientacion" class="btn cj-btn-navy rounded-pill px-4" data-bs-dismiss="modal">
+            Pedir orientación gratuita
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal informativo para enlaces legales demostrativos -->
+  <div class="modal fade cj-bottom-sheet" id="modalLegal" tabindex="-1" aria-labelledby="modalLegalTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header border-bottom">
+          <h2 class="modal-title h6 fw-bold mb-0" id="modalLegalTitulo">Información legal del prototipo</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body small cj-text-slate" id="modalLegalCuerpo"></div>
+        <div class="modal-footer border-top">
+          <button type="button" class="btn cj-btn-navy btn-sm rounded-pill px-4" data-bs-dismiss="modal">Entendido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // Catálogo de áreas jurídicas (modelo de ayuda directa + redacción ejecutiva)
+      const AREAS = [
+        {
+          id: 'familia',
+          nombre: 'Derecho de Familia',
+          icono: 'bi-people',
+          resumen: 'Acompañamiento sereno y claro en divorcios, custodia, cuotas alimentarias y protección del patrimonio familiar.',
+          palabras: 'divorcio custodia alimentos hijos pareja matrimonio liquidacion sociedad conyugal',
+          casos: [
+            'Divorcio de mutuo acuerdo o contencioso (incluso desde el exterior).',
+            'Fijación, aumento o revisión de cuota alimentaria y régimen de visitas.',
+            'Custodia, patria potestad y liquidación de sociedad conyugal.'
+          ]
+        },
+        {
+          id: 'laboral',
+          nombre: 'Derecho Laboral',
+          icono: 'bi-briefcase',
+          resumen: 'Orientación y defensa ante despidos, liquidaciones, prestaciones sociales, acoso laboral y seguridad jurídica para empresas.',
+          palabras: 'despido liquidacion salario trabajo contrato prestaciones pension acoso laboral empresa',
+          casos: [
+            'Revisión de liquidaciones, indemnizaciones y despidos sin justa causa.',
+            'Reclamación de salarios, prestaciones sociales y contratos realidad.',
+            'Prevención laboral y redacción de contratos para empleadores.'
+          ]
+        },
+        {
+          id: 'civil',
+          nombre: 'Derecho Civil e Inmobiliario',
+          icono: 'bi-house-door',
+          resumen: 'Soluciones en arriendos, compraventa de inmuebles, incumplimiento de contratos, cobro de deudas y restituciones.',
+          palabras: 'arriendo contrato inmueble casa deuda cobro hipoteca compraventa propiedad',
+          casos: [
+            'Contratos de arrendamiento, restitución de inmueble y propiedad horizontal.',
+            'Incumplimiento de contratos civiles y cobro ejecutivo de obligaciones.',
+            'Estudio de títulos y acompañamiento en compraventa de bienes.'
+          ]
+        },
+        {
+          id: 'comercial',
+          nombre: 'Derecho Comercial y Societario',
+          icono: 'bi-building-check',
+          resumen: 'Constitución de empresas, contratos mercantiles, recuperación de cartera y prevención de conflictos entre socios.',
+          palabras: 'empresa sas socios contrato comercial cartera factura marca negocio',
+          casos: [
+            'Constitución y estructuración de sociedades (S.A.S.) y acuerdos de socios.',
+            'Redacción y revisión de contratos comerciales con clientes y proveedores.',
+            'Recuperación de cartera y solución de disputas mercantiles.'
+          ]
+        },
+        {
+          id: 'administrativo',
+          nombre: 'Derecho Administrativo',
+          icono: 'bi-bank',
+          resumen: 'Actuaciones ante entidades públicas, derechos de petición, tutelas, sanciones administrativas y defensa frente al Estado.',
+          palabras: 'estado entidad publica tutela derecho de peticion multa sancion comparendo administrativo',
+          casos: [
+            'Redacción de derechos de petición, recursos y acciones de tutela.',
+            'Defensa en procedimientos sancionatorios y actuaciones administrativas.',
+            'Reclamaciones y demandas de reparación directa o nulidad.'
+          ]
+        },
+        {
+          id: 'sucesiones',
+          nombre: 'Sucesiones y Responsabilidad Civil',
+          icono: 'bi-file-earmark-text',
+          resumen: 'Trámites de herencias, testamentos y reclamaciones por daños o perjuicios derivados de accidentes o incumplimientos.',
+          palabras: 'herencia sucesion testamento accidente danos perjuicios indemnizacion responsabilidad',
+          casos: [
+            'Sucesiones notariales y judiciales con o sin acuerdo entre herederos.',
+            'Planeación patrimonial y elaboración de testamentos.',
+            'Reclamaciones por responsabilidad civil contractual y extracontractual.'
+          ]
+        }
+      ];
+
+      const TEXTOS_LEGALES = {
+        privacidad: {
+          titulo: 'Política de privacidad y tratamiento de datos (Demo)',
+          cuerpo: 'En la versión productiva, Consejo de Juristas S.A.S. tratará los datos conforme a la Ley 1581 de 2012 exclusivamente para responder consultas jurídicas y gestionar solicitudes de representación. Este prototipo no almacena ni transmite datos a servidores externos.'
+        },
+        terminos: {
+          titulo: 'Términos y condiciones de la orientación virtual (Demo)',
+          cuerpo: 'La orientación inicial gratuita tiene carácter informativo y tiempo limitado (una por usuario). No constituye vínculo de representación judicial ni obliga a la firma a asumir casos sin acuerdo escrito de honorarios.'
+        },
+        descargo: {
+          titulo: 'Descargo de responsabilidad (Demo)',
+          cuerpo: 'Consejo de Juristas S.A.S. es una firma privada de servicios jurídicos en etapa de validación de marca. No representa ni sustituye a entidades del Estado, consultorios universitarios ni defensores públicos.'
+        }
+      };
+
+      const gridAreas = document.getElementById('gridAreas');
+      const estadoVacioAreas = document.getElementById('estadoVacioAreas');
+      const buscadorAreas = document.getElementById('buscadorAreas');
+      const btnLimpiarBusqueda = document.getElementById('btnLimpiarBusqueda');
+
+      const modalAreaEl = document.getElementById('modalArea');
+      const modalArea = new bootstrap.Modal(modalAreaEl);
+      const modalAreaTitulo = document.getElementById('modalAreaTitulo');
+      const modalAreaResumen = document.getElementById('modalAreaResumen');
+      const modalAreaLista = document.getElementById('modalAreaLista');
+      const btnModalOrientacion = document.getElementById('btnModalOrientacion');
+      const btnModalCotizar = document.getElementById('btnModalCotizar');
+
+      const modalLegal = new bootstrap.Modal(document.getElementById('modalLegal'));
+      const modalLegalTitulo = document.getElementById('modalLegalTitulo');
+      const modalLegalCuerpo = document.getElementById('modalLegalCuerpo');
+
+      const tabOrientacion = document.getElementById('tab-orientacion');
+      const tabRepresentacion = document.getElementById('tab-representacion');
+      const alertaModalidad = document.getElementById('alertaModalidad');
+      const alertaErrorForm = document.getElementById('alertaErrorForm');
+      const grupoDocumento = document.getElementById('grupoDocumento');
+      const inputDocumento = document.getElementById('inputDocumento');
+      const grupoAsunto = document.getElementById('grupoAsunto');
+      const inputAsunto = document.getElementById('inputAsunto');
+      const grupoArchivo = document.getElementById('grupoArchivo');
+      const selectArea = document.getElementById('selectArea');
+      const formSolicitud = document.getElementById('formSolicitud');
+      const btnEnviar = document.getElementById('btnEnviar');
+      const textoBtnEnviar = document.getElementById('textoBtnEnviar');
+      const estadoExitoForm = document.getElementById('estadoExitoForm');
+      const radicadoDemo = document.getElementById('radicadoDemo');
+      const resumenExito = document.getElementById('resumenExito');
+      const btnNuevaSolicitud = document.getElementById('btnNuevaSolicitud');
+
+      let modalidadActual = 'orientacion';
+      let areaSeleccionada = '';
+
+      function renderAreas(filtro) {
+        const termino = (filtro || '').trim().toLowerCase();
+        const filtradas = AREAS.filter(function (area) {
+          if (!termino) return true;
+          const texto = (area.nombre + ' ' + area.resumen + ' ' + area.palabras).toLowerCase();
+          return texto.includes(termino);
+        });
+
+        gridAreas.innerHTML = '';
+
+        if (filtradas.length === 0) {
+          estadoVacioAreas.classList.remove('d-none');
+          return;
+        }
+
+        estadoVacioAreas.classList.add('d-none');
+
+        filtradas.forEach(function (area) {
+          const col = document.createElement('div');
+          col.className = 'col-md-6 col-lg-4';
+          col.innerHTML =
+            '<article class="cj-card cj-card-interactive p-4 h-100 d-flex flex-column justify-content-between">' +
+              '<div>' +
+                '<div class="cj-icon-box mb-3" aria-hidden="true"><i class="bi ' + area.icono + '"></i></div>' +
+                '<h3 class="h6 fw-bold mb-2">' + area.nombre + '</h3>' +
+                '<p class="small cj-text-slate mb-3">' + area.resumen + '</p>' +
+              '</div>' +
+              '<div class="pt-2 border-top d-flex align-items-center justify-content-between">' +
+                '<button type="button" class="btn btn-link p-0 text-decoration-none fw-semibold small text-dark" data-area-id="' + area.id + '">' +
+                  'Ver qué cubre <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>' +
+                '</button>' +
+                '<span class="badge rounded-pill text-bg-light border small text-secondary">Virtual</span>' +
+              '</div>' +
+            '</article>';
+          gridAreas.appendChild(col);
+        });
+      }
+
+      function abrirDetalleArea(areaId) {
+        const area = AREAS.find(function (a) { return a.id === areaId; });
+        if (!area) return;
+
+        areaSeleccionada = area.nombre;
+        modalAreaTitulo.textContent = area.nombre;
+        modalAreaResumen.textContent = area.resumen;
+        modalAreaLista.innerHTML = area.casos.map(function (c) {
+          return '<li class="mb-1">' + c + '</li>';
+        }).join('');
+        modalArea.show();
+      }
+
+      function configurarModalidad(modo) {
+        modalidadActual = modo === 'representacion' ? 'representacion' : 'orientacion';
+
+        if (modalidadActual === 'representacion') {
+          tabRepresentacion.classList.add('active');
+          tabRepresentacion.setAttribute('aria-selected', 'true');
+          tabOrientacion.classList.remove('active');
+          tabOrientacion.setAttribute('aria-selected', 'false');
+
+          alertaModalidad.innerHTML =
+            '<strong class="d-block text-dark mb-1">Cotización de representación legal (servicio privado)</strong>' +
+            '<span>Usa esta opción si tu caso requiere que un abogado de Consejo de Juristas te represente o lleve un proceso más allá de la orientación inicial.</span>';
+
+          grupoDocumento.classList.add('d-none');
+          inputDocumento.required = false;
+          grupoAsunto.classList.remove('d-none');
+          inputAsunto.required = true;
+          grupoArchivo.classList.remove('d-none');
+          textoBtnEnviar.textContent = 'Solicitar cotización';
+        } else {
+          tabOrientacion.classList.add('active');
+          tabOrientacion.setAttribute('aria-selected', 'true');
+          tabRepresentacion.classList.remove('active');
+          tabRepresentacion.setAttribute('aria-selected', 'false');
+
+          alertaModalidad.innerHTML =
+            '<strong class="d-block text-dark mb-1">Orientación jurídica virtual inicial sin costo</strong>' +
+            '<span>Describe tu duda principal. Se permite una orientación gratuita por usuario y es necesario identificarte con tu nombre y documento.</span>';
+
+          grupoDocumento.classList.remove('d-none');
+          inputDocumento.required = true;
+          grupoAsunto.classList.add('d-none');
+          inputAsunto.required = false;
+          grupoArchivo.classList.add('d-none');
+          textoBtnEnviar.textContent = 'Enviar orientación gratuita';
+        }
+
+        alertaErrorForm.classList.add('d-none');
+        formSolicitud.classList.remove('was-validated');
+      }
+
+      function irAFormulario(modo, areaNombre) {
+        configurarModalidad(modo);
+        if (areaNombre) {
+          selectArea.value = areaNombre;
+        }
+        estadoExitoForm.classList.add('d-none');
+        formSolicitud.classList.remove('d-none');
+        document.getElementById('solicitar-ayuda').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      // Eventos de búsqueda
+      buscadorAreas.addEventListener('input', function () {
+        renderAreas(buscadorAreas.value);
+      });
+
+      btnLimpiarBusqueda.addEventListener('click', function () {
+        buscadorAreas.value = '';
+        renderAreas('');
+        buscadorAreas.focus();
+      });
+
+      // Delegación para botones de áreas
+      gridAreas.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-area-id]');
+        if (btn) {
+          abrirDetalleArea(btn.getAttribute('data-area-id'));
+        }
+      });
+
+      // Botones dentro del modal de área
+      btnModalOrientacion.addEventListener('click', function () {
+        irAFormulario('orientacion', areaSeleccionada);
+      });
+
+      btnModalCotizar.addEventListener('click', function () {
+        irAFormulario('representacion', areaSeleccionada);
+      });
+
+      // Pestañas del formulario
+      tabOrientacion.addEventListener('click', function () {
+        configurarModalidad('orientacion');
+      });
+
+      tabRepresentacion.addEventListener('click', function () {
+        configurarModalidad('representacion');
+      });
+
+      // Enlaces que abren una modalidad específica del formulario
+      document.querySelectorAll('[data-open-mode]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          const modo = el.getAttribute('data-open-mode');
+          configurarModalidad(modo);
+          estadoExitoForm.classList.add('d-none');
+          formSolicitud.classList.remove('d-none');
+        });
+      });
+
+      // Enlaces legales demostrativos
+      document.querySelectorAll('[data-legal-doc]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          const key = el.getAttribute('data-legal-doc');
+          const info = TEXTOS_LEGALES[key];
+          if (!info) return;
+          modalLegalTitulo.textContent = info.titulo;
+          modalLegalCuerpo.textContent = info.cuerpo;
+          modalLegal.show();
+        });
+      });
+
+      // Envío con estado de validación, carga y confirmación
+      formSolicitud.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        if (!formSolicitud.checkValidity()) {
+          formSolicitud.classList.add('was-validated');
+          alertaErrorForm.classList.remove('d-none');
+          return;
+        }
+
+        alertaErrorForm.classList.add('d-none');
+        btnEnviar.disabled = true;
+        const textoPrevio = textoBtnEnviar.textContent;
+        textoBtnEnviar.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Procesando simulación...';
+
+        const nombre = document.getElementById('inputNombre').value.trim();
+        const area = selectArea.value;
+        const tipoTexto = modalidadActual === 'representacion'
+          ? 'cotización de representación legal'
+          : 'orientación jurídica virtual gratuita';
+
+        window.setTimeout(function () {
+          const numero = Math.floor(1000 + Math.random() * 9000);
+          radicadoDemo.textContent = 'Radicado demo #CJ-' + numero;
+          resumenExito.textContent =
+            'Gracias, ' + nombre + '. Recibimos tu simulación de ' + tipoTexto +
+            ' en ' + area + '. En producción, un abogado de Consejo de Juristas respondería por tus canales de contacto.';
+
+          formSolicitud.classList.add('d-none');
+          estadoExitoForm.classList.remove('d-none');
+          btnEnviar.disabled = false;
+          textoBtnEnviar.textContent = textoPrevio;
+        }, 650);
+      });
+
+      btnNuevaSolicitud.addEventListener('click', function () {
+        formSolicitud.reset();
+        formSolicitud.classList.remove('was-validated');
+        estadoExitoForm.classList.add('d-none');
+        formSolicitud.classList.remove('d-none');
+        configurarModalidad(modalidadActual);
+      });
+
+      // Inicialización
+      renderAreas('');
+      configurarModalidad('orientacion');
+    })();
+  </script>
+</body>
+</html>

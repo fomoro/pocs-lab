@@ -34,6 +34,10 @@ Para actualizar solo Regional de Abogados y capturar la sección que se revela c
 
 `regionaldeabogados/index.txt` referencia `index_secciones/contactanos.txt`, que contiene el texto revelado y los tipos y requisitos de los campos visibles.
 
+El extractor guarda las imágenes visibles de cada página en una carpeta con el mismo nombre base que el TXT. Por ejemplo, las imágenes de `index.txt` quedan en `index/`. Las de `index_secciones/contactanos.txt` quedan en `index_secciones/contactanos/`. El TXT y el inventario referencian los archivos guardados. Se incluyen las imágenes HTML y los fondos CSS con URL que estén visibles en la página o sección al capturarla.
+
+El inventario también registra las imágenes que no se pudieron descargar. Una extracción anterior que solo tenga texto se vuelve a procesar al ejecutar el comando de nuevo.
+
 El inventario `_rutas_activas.json` indica si la extracción terminó y registra por página cuántas interacciones se detectaron y capturaron, cuánto tardaron y cuáles dieron error. El extractor vuelve a intentar los sitios con una extracción incompleta. Usa `--actualizar` para repetir una extracción completa.
 
 ## Empleo

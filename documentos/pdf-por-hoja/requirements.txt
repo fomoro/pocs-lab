@@ -1,0 +1,3 @@
+# Motor inicial de division y numeracion local de PDFs
+pypdf>=7.2.0
+reportlab>=5.1.3
